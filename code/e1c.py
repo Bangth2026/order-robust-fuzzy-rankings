@@ -1,4 +1,4 @@
-"""E1, third run (Table 3, Fig. 2). Five independent samples of queries per graph and shape, no time limit: a sample ends after NQ kept
+"""E1, third run (Table 4, Fig. 2). Five independent samples of queries per graph and shape, no time limit: a sample ends after NQ kept
 queries or 200*NQ draws. Every draw that is not kept is counted with its reason. Adds the class of convex generators: a is certified against b
 if each proof Q of b has a proof P of a whose partial sums of sorted degrees are all at least those of Q (exact for up to three links, Theorem 7).
 usage: e1c.py graph NQ seed"""

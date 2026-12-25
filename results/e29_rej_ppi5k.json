@@ -1,0 +1,1 @@
+[{"ds": "ppi5k", "tp": "2p", "draws": 117, "kept": 100, "ties": 4, "few": 13}, {"ds": "ppi5k", "tp": "3p", "draws": 105, "kept": 100, "ties": 1, "few": 4}, {"ds": "ppi5k", "tp": "2i", "draws": 172, "kept": 100, "few": 61, "ties": 10, "none": 1}, {"ds": "ppi5k", "tp": "pi", "draws": 158, "kept": 100, "few": 49, "ties": 9}]

@@ -1,0 +1,1 @@
+[{"ds": "onet20k", "seed": 101, "tp": "2p", "draws": 6123, "none": 6013, "kept": 100, "few": 10}, {"ds": "onet20k", "seed": 101, "tp": "3p", "draws": 20000, "none": 19970, "kept": 29, "few": 1}, {"ds": "onet20k", "seed": 101, "tp": "2i", "draws": 106, "kept": 100, "few": 6}, {"ds": "onet20k", "seed": 101, "tp": "pi", "draws": 7274, "none": 7146, "kept": 100, "few": 28}]

@@ -1,0 +1,323 @@
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(197, [16, 5])]", "n": 189, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2070, [16, 4])]", "n": 140, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1546, [16, 2])]", "n": 33, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(594, [16, 4])]", "n": 182, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(707, [16, 13])]", "n": 147, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(513, [16, 12])]", "n": 194, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(724, [16, 6])]", "n": 52, "top": 13, "cert": 0.6153846153846154, "strict": 0.6153846153846154, "cvx": 0.6923076923076923, "cvx_strict": 0.6923076923076923}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(895, [16, 5])]", "n": 140, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2389, [16, 0])]", "n": 52, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(328, [16, 7])]", "n": 33, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(646, [16, 9])]", "n": 31, "top": 11, "cert": 0.7272727272727273, "strict": 0.7272727272727273, "cvx": 0.7272727272727273, "cvx_strict": 0.7272727272727273}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1653, [16, 7])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(289, [16, 13])]", "n": 207, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(89, [16, 10])]", "n": 205, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(354, [16, 16])]", "n": 26, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1511, [16, 4])]", "n": 167, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(746, [16, 12])]", "n": 180, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(536, [16, 0])]", "n": 48, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1359, [16, 5])]", "n": 168, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(109, [16, 11])]", "n": 35, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(706, [16, 0])]", "n": 52, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(269, [16, 10])]", "n": 128, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1832, [16, 4])]", "n": 123, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(873, [16, 17])]", "n": 157, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(829, [16, 3])]", "n": 179, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(511, [16, 7])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(331, [16, 15])]", "n": 211, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(859, [16, 5])]", "n": 180, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1440, [16, 1])]", "n": 38, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(221, [16, 12])]", "n": 184, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2236, [16, 16])]", "n": 43, "top": 11, "cert": 0.36363636363636365, "strict": 0.36363636363636365, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1400, [16, 5])]", "n": 170, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1686, [16, 5])]", "n": 169, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(827, [16, 11])]", "n": 35, "top": 12, "cert": 1.0, "strict": 0.75, "cvx": 1.0, "cvx_strict": 0.75}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(631, [16, 11])]", "n": 35, "top": 15, "cert": 0.5333333333333333, "strict": 0.5333333333333333, "cvx": 0.5333333333333333, "cvx_strict": 0.5333333333333333}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1361, [16, 17])]", "n": 182, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1919, [16, 16])]", "n": 33, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1237, [16, 13])]", "n": 150, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.0, "cvx_strict": 0.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(386, [16, 16])]", "n": 40, "top": 11, "cert": 0.7272727272727273, "strict": 0.7272727272727273, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(483, [16, 7])]", "n": 33, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(945, [16, 9])]", "n": 32, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(900, [16, 16])]", "n": 30, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(462, [16, 15])]", "n": 194, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1703, [16, 6])]", "n": 52, "top": 11, "cert": 0.9090909090909091, "strict": 0.9090909090909091, "cvx": 1.0, "cvx_strict": 0.7272727272727273}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2255, [16, 5])]", "n": 131, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(988, [16, 1])]", "n": 35, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2909, [16, 0])]", "n": 52, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(493, [16, 4])]", "n": 161, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2012, [16, 8])]", "n": 96, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.1, "cvx_strict": 0.1}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(205, [16, 10])]", "n": 134, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(570, [16, 5])]", "n": 234, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1667, [16, 12])]", "n": 185, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1016, [16, 8])]", "n": 82, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1610, [16, 10])]", "n": 156, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(217, [16, 3])]", "n": 144, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1483, [16, 9])]", "n": 34, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1272, [16, 9])]", "n": 35, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(17, [16, 3])]", "n": 154, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(53, [16, 9])]", "n": 32, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(57, [16, 3])]", "n": 152, "top": 10, "cert": 0.5, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1616, [16, 2])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(980, [16, 0])]", "n": 51, "top": 11, "cert": 0.6363636363636364, "strict": 0.6363636363636364, "cvx": 0.6363636363636364, "cvx_strict": 0.6363636363636364}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(597, [16, 5])]", "n": 166, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2597, [16, 13])]", "n": 169, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.4, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(286, [16, 5])]", "n": 209, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(13, [16, 6])]", "n": 48, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(167, [16, 11])]", "n": 35, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2588, [16, 7])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(782, [16, 5])]", "n": 165, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(17, [16, 5])]", "n": 154, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.1, "cvx_strict": 0.1}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1014, [16, 3])]", "n": 209, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(226, [16, 6])]", "n": 42, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(205, [16, 17])]", "n": 152, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(547, [16, 7])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1615, [16, 9])]", "n": 35, "top": 13, "cert": 0.6923076923076923, "strict": 0.6923076923076923, "cvx": 0.6923076923076923, "cvx_strict": 0.6923076923076923}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(579, [16, 15])]", "n": 178, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1632, [16, 11])]", "n": 35, "top": 12, "cert": 0.5833333333333334, "strict": 0.5833333333333334, "cvx": 0.5833333333333334, "cvx_strict": 0.5833333333333334}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1541, [16, 12])]", "n": 184, "top": 10, "cert": 0.4, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(591, [16, 7])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(500, [16, 0])]", "n": 52, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(881, [16, 7])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(345, [16, 2])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2525, [16, 13])]", "n": 72, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(571, [16, 0])]", "n": 52, "top": 11, "cert": 0.8181818181818182, "strict": 0.8181818181818182, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(940, [16, 4])]", "n": 156, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(165, [16, 5])]", "n": 178, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.1, "cvx_strict": 0.1}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(999, [16, 10])]", "n": 169, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1934, [16, 1])]", "n": 39, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(101, [16, 15])]", "n": 190, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1327, [16, 6])]", "n": 51, "top": 11, "cert": 1.0, "strict": 0.7272727272727273, "cvx": 1.0, "cvx_strict": 0.7272727272727273}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(2678, [16, 10])]", "n": 151, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.1, "cvx_strict": 0.1}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(230, [16, 12])]", "n": 202, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.0, "cvx_strict": 0.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1511, [16, 0])]", "n": 52, "top": 14, "cert": 0.35714285714285715, "strict": 0.35714285714285715, "cvx": 0.35714285714285715, "cvx_strict": 0.35714285714285715}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1436, [16, 16])]", "n": 41, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1717, [16, 3])]", "n": 161, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1257, [16, 17])]", "n": 170, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1154, [16, 6])]", "n": 48, "top": 11, "cert": 0.9090909090909091, "strict": 0.9090909090909091, "cvx": 0.9090909090909091, "cvx_strict": 0.9090909090909091}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(1117, [16, 2])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(144, [16, 12])]", "n": 213, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "2p", "seed": 102, "q": "[(15, [16, 0])]", "n": 51, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(581, [16, 16, 15])]", "n": 936, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(636, [16, 16, 13])]", "n": 577, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.1, "cvx_strict": 0.1}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1188, [16, 16, 8])]", "n": 236, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(515, [16, 16, 16])]", "n": 106, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1150, [16, 16, 4])]", "n": 592, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1154, [16, 16, 0])]", "n": 52, "top": 13, "cert": 0.6923076923076923, "strict": 0.6923076923076923, "cvx": 0.6923076923076923, "cvx_strict": 0.6923076923076923}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1075, [16, 16, 6])]", "n": 52, "top": 11, "cert": 0.7272727272727273, "strict": 0.5454545454545454, "cvx": 0.7272727272727273, "cvx_strict": 0.5454545454545454}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(706, [16, 16, 9])]", "n": 35, "top": 12, "cert": 1.0, "strict": 0.6666666666666666, "cvx": 1.0, "cvx_strict": 0.6666666666666666}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(2503, [16, 16, 7])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(816, [16, 16, 4])]", "n": 458, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(392, [16, 16, 16])]", "n": 80, "top": 11, "cert": 0.6363636363636364, "strict": 0.6363636363636364, "cvx": 1.0, "cvx_strict": 0.7272727272727273}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(61, [16, 16, 2])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(386, [16, 16, 1])]", "n": 42, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1067, [16, 16, 7])]", "n": 33, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1669, [16, 16, 4])]", "n": 804, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1306, [16, 16, 10])]", "n": 664, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.0, "cvx_strict": 0.0}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1644, [16, 16, 16])]", "n": 71, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1223, [16, 16, 17])]", "n": 927, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1294, [16, 16, 9])]", "n": 34, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1688, [16, 16, 10])]", "n": 475, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(712, [16, 16, 4])]", "n": 618, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(341, [16, 16, 13])]", "n": 985, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "3p", "seed": 102, "q": "[(1947, [16, 16, 0])]", "n": 52, "top": 13, "cert": 0.3076923076923077, "strict": 0.3076923076923077, "cvx": 0.3076923076923077, "cvx_strict": 0.3076923076923077}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(782, [11]), (859, [9])]", "n": 28, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(230, [9]), (2545, [11])]", "n": 34, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1858, [2]), (328, [2])]", "n": 32, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(51, [13]), (51, [15])]", "n": 19, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(246, [9]), (868, [11])]", "n": 29, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(123, [9]), (343, [9])]", "n": 35, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1034, [6]), (595, [6])]", "n": 42, "top": 10, "cert": 0.5, "strict": 0.3, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1782, [11]), (727, [9])]", "n": 31, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(348, [7]), (986, [2])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(328, [2]), (894, [2])]", "n": 33, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1023, [0]), (854, [6])]", "n": 43, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2110, [17]), (2110, [5])]", "n": 18, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(501, [11]), (820, [9])]", "n": 32, "top": 11, "cert": 0.8181818181818182, "strict": 0.8181818181818182, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2041, [15]), (2041, [17])]", "n": 14, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(594, [12]), (594, [13])]", "n": 20, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2712, [12]), (2712, [15])]", "n": 26, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(537, [0]), (738, [6])]", "n": 41, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1329, [0]), (1672, [0])]", "n": 51, "top": 15, "cert": 0.4666666666666667, "strict": 0.4666666666666667, "cvx": 1.0, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1757, [13]), (1757, [15])]", "n": 13, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1340, [11]), (57, [11])]", "n": 32, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1986, [9]), (426, [9])]", "n": 30, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(467, [15]), (467, [3])]", "n": 32, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1806, [0]), (81, [0])]", "n": 42, "top": 10, "cert": 0.7, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(439, [5]), (439, [8])]", "n": 21, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(331, [6]), (697, [0])]", "n": 51, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(854, [9]), (959, [9])]", "n": 31, "top": 11, "cert": 0.7272727272727273, "strict": 0.7272727272727273, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(386, [10]), (386, [17])]", "n": 24, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(391, [0]), (435, [6])]", "n": 42, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(516, [12]), (516, [17])]", "n": 22, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(400, [17]), (400, [3])]", "n": 19, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1272, [15]), (1272, [3])]", "n": 20, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(370, [6]), (992, [6])]", "n": 30, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1653, [1]), (805, [1])]", "n": 20, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1503, [6]), (964, [0])]", "n": 51, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(158, [2]), (463, [2])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(532, [13]), (532, [15])]", "n": 13, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(119, [15]), (119, [17])]", "n": 23, "top": 10, "cert": 0.6, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(691, [13]), (691, [4])]", "n": 11, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1360, [11]), (94, [11])]", "n": 31, "top": 10, "cert": 0.7, "strict": 0.5, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(743, [17]), (743, [3])]", "n": 23, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(267, [0]), (783, [6])]", "n": 32, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(148, [17]), (148, [3])]", "n": 20, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(854, [10]), (854, [17])]", "n": 24, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1285, [9]), (1801, [11])]", "n": 34, "top": 11, "cert": 0.6363636363636364, "strict": 0.6363636363636364, "cvx": 0.8181818181818182, "cvx_strict": 0.6363636363636364}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(248, [10]), (248, [15])]", "n": 25, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(512, [12]), (512, [17])]", "n": 12, "top": 10, "cert": 0.8, "strict": 0.6, "cvx": 0.8, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(693, [12]), (693, [4])]", "n": 19, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1423, [0]), (391, [6])]", "n": 48, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1144, [1]), (1466, [1])]", "n": 17, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1092, [2]), (470, [7])]", "n": 31, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(724, [5]), (724, [8])]", "n": 18, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(370, [6]), (536, [0])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 1.0, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1347, [6]), (1576, [6])]", "n": 47, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.9, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1281, [6]), (832, [0])]", "n": 47, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(366, [7]), (985, [7])]", "n": 31, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(169, [5]), (169, [8])]", "n": 13, "top": 10, "cert": 1.0, "strict": 1.0, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(924, [3]), (924, [5])]", "n": 29, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(555, [1]), (836, [1])]", "n": 16, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1950, [7]), (801, [2])]", "n": 30, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(424, [13]), (424, [17])]", "n": 19, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1404, [1]), (1744, [1])]", "n": 23, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1784, [6]), (670, [6])]", "n": 48, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1497, [1]), (381, [1])]", "n": 22, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2013, [10]), (2013, [8])]", "n": 19, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1067, [9]), (2864, [9])]", "n": 24, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(470, [11]), (693, [11])]", "n": 29, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(824, [3]), (824, [5])]", "n": 25, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1297, [17]), (1297, [3])]", "n": 21, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(221, [6]), (952, [0])]", "n": 51, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(797, [3]), (797, [5])]", "n": 28, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1092, [0]), (228, [0])]", "n": 45, "top": 10, "cert": 0.6, "strict": 0.4, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1448, [9]), (589, [11])]", "n": 33, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2047, [11]), (805, [11])]", "n": 31, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(67, [12]), (67, [13])]", "n": 18, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1102, [2]), (902, [7])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1734, [13]), (1734, [15])]", "n": 14, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(109, [0]), (81, [6])]", "n": 50, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 1.0, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(94, [12]), (94, [4])]", "n": 15, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(145, [0]), (1474, [0])]", "n": 47, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1286, [6]), (435, [0])]", "n": 42, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(81, [11]), (9, [9])]", "n": 28, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1052, [10]), (1052, [4])]", "n": 27, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(307, [1]), (67, [1])]", "n": 27, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1052, [12]), (1052, [3])]", "n": 40, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1631, [9]), (1716, [9])]", "n": 32, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1537, [7]), (2362, [7])]", "n": 31, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1333, [13]), (1333, [5])]", "n": 15, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(809, [15]), (809, [5])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1404, [15]), (1404, [4])]", "n": 15, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1052, [7]), (180, [2])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(328, [2]), (587, [7])]", "n": 32, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2012, [7]), (354, [7])]", "n": 32, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1120, [1]), (2155, [1])]", "n": 21, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(2155, [6]), (2678, [0])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1870, [0]), (2038, [6])]", "n": 50, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1667, [7]), (223, [7])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1349, [9]), (303, [11])]", "n": 31, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1732, [2]), (409, [2])]", "n": 29, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1106, [7]), (737, [7])]", "n": 32, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "2i", "seed": 102, "q": "[(1272, [7]), (1285, [2])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1251, [9]), (92, [16, 9])]", "n": 35, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(714, [16, 15]), (764, [4])]", "n": 29, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2229, [16, 0]), (264, [0])]", "n": 31, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1078, [16, 3]), (2470, [15])]", "n": 20, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1511, [16, 17]), (757, [15])]", "n": 28, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1457, [16, 4]), (2362, [8])]", "n": 12, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1335, [12]), (488, [16, 4])]", "n": 17, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(397, [16, 2]), (875, [7])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1130, [16, 11]), (138, [11])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(354, [16, 6]), (568, [0])]", "n": 51, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1942, [11]), (821, [16, 9])]", "n": 27, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1215, [16, 7]), (1494, [7])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2384, [16, 6]), (595, [0])]", "n": 42, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(189, [16, 9]), (708, [9])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1025, [16, 1]), (1927, [1])]", "n": 19, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2305, [16, 10]), (646, [13])]", "n": 17, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(714, [0]), (827, [16, 6])]", "n": 51, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1270, [16, 6]), (1794, [6])]", "n": 49, "top": 12, "cert": 0.4166666666666667, "strict": 0.4166666666666667, "cvx": 0.75, "cvx_strict": 0.75}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1163, [8]), (972, [16, 5])]", "n": 18, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1436, [9]), (234, [16, 11])]", "n": 35, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2121, [0]), (597, [16, 6])]", "n": 51, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1128, [10]), (456, [16, 4])]", "n": 20, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(556, [7]), (769, [16, 2])]", "n": 29, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(561, [16, 9]), (622, [11])]", "n": 32, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(453, [16, 4]), (810, [3])]", "n": 24, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1544, [8]), (851, [16, 10])]", "n": 21, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2198, [9]), (537, [16, 9])]", "n": 32, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(326, [11]), (832, [16, 9])]", "n": 34, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1354, [16, 15]), (258, [17])]", "n": 23, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1415, [4]), (667, [16, 3])]", "n": 12, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1238, [16, 17]), (1349, [15])]", "n": 18, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(311, [8]), (594, [16, 12])]", "n": 23, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1591, [9]), (460, [16, 9])]", "n": 28, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1232, [16, 15]), (1240, [10])]", "n": 12, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(67, [16, 9]), (693, [9])]", "n": 30, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2402, [16, 9]), (246, [9])]", "n": 29, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(444, [16, 17]), (609, [4])]", "n": 18, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1215, [16, 11]), (682, [11])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(83, [11]), (868, [16, 11])]", "n": 33, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(15, [16, 15]), (2096, [13])]", "n": 11, "top": 11, "cert": 0.6363636363636364, "strict": 0.45454545454545453, "cvx": 0.6363636363636364, "cvx_strict": 0.45454545454545453}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1046, [16, 6]), (845, [0])]", "n": 50, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(129, [17]), (1317, [16, 15])]", "n": 24, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.2, "cvx_strict": 0.2}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(559, [3]), (886, [16, 13])]", "n": 29, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(195, [1]), (771, [16, 1])]", "n": 28, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1071, [17]), (898, [16, 3])]", "n": 18, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1752, [10]), (464, [16, 3])]", "n": 20, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1580, [16, 17]), (348, [13])]", "n": 16, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1270, [16, 1]), (1464, [1])]", "n": 24, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1147, [11]), (916, [16, 11])]", "n": 30, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(138, [8]), (234, [16, 12])]", "n": 26, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1457, [2]), (2712, [16, 7])]", "n": 31, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1023, [12]), (331, [16, 17])]", "n": 40, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1192, [16, 11]), (1262, [11])]", "n": 30, "top": 11, "cert": 0.36363636363636365, "strict": 0.36363636363636365, "cvx": 0.5454545454545454, "cvx_strict": 0.5454545454545454}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2473, [16, 12]), (793, [5])]", "n": 13, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1927, [16, 17]), (262, [13])]", "n": 24, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1836, [1]), (795, [16, 1])]", "n": 31, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(287, [5]), (55, [16, 15])]", "n": 19, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(834, [4]), (886, [16, 12])]", "n": 11, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(523, [15]), (801, [16, 5])]", "n": 24, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(103, [11]), (49, [16, 9])]", "n": 34, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1585, [16, 15]), (898, [8])]", "n": 20, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1124, [13]), (829, [16, 12])]", "n": 18, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1115, [10]), (350, [16, 13])]", "n": 31, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(148, [16, 6]), (473, [0])]", "n": 38, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.8, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(392, [15]), (585, [16, 17])]", "n": 31, "top": 11, "cert": 0.5454545454545454, "strict": 0.5454545454545454, "cvx": 0.6363636363636364, "cvx_strict": 0.6363636363636364}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2155, [16, 2]), (720, [2])]", "n": 32, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1108, [9]), (517, [16, 9])]", "n": 35, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(640, [5]), (99, [16, 13])]", "n": 16, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1026, [16, 6]), (1432, [6])]", "n": 38, "top": 10, "cert": 0.7, "strict": 0.7, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1504, [12]), (61, [16, 8])]", "n": 13, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1378, [11]), (500, [16, 9])]", "n": 34, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1086, [9]), (15, [16, 11])]", "n": 34, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2278, [7]), (643, [16, 2])]", "n": 33, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(283, [12]), (455, [16, 10])]", "n": 22, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(379, [7]), (488, [16, 7])]", "n": 33, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(556, [15]), (898, [16, 5])]", "n": 24, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1847, [16, 4]), (9, [17])]", "n": 15, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1155, [16, 3]), (483, [12])]", "n": 14, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(509, [0]), (85, [16, 6])]", "n": 52, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1732, [16, 13]), (488, [5])]", "n": 24, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1684, [7]), (850, [16, 2])]", "n": 33, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1734, [7]), (51, [16, 7])]", "n": 33, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(6, [16, 15]), (667, [12])]", "n": 17, "top": 10, "cert": 0.8, "strict": 0.8, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(258, [7]), (709, [16, 2])]", "n": 32, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.5, "cvx_strict": 0.5}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1950, [16, 15]), (534, [4])]", "n": 13, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(556, [12]), (570, [16, 5])]", "n": 23, "top": 10, "cert": 0.1, "strict": 0.1, "cvx": 0.4, "cvx_strict": 0.4}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1477, [16, 6]), (469, [0])]", "n": 51, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(348, [17]), (391, [16, 15])]", "n": 16, "top": 10, "cert": 0.0, "strict": 0.0, "cvx": 0.3, "cvx_strict": 0.3}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1154, [15]), (782, [16, 8])]", "n": 20, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1858, [5]), (2842, [16, 3])]", "n": 24, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1029, [12]), (1329, [16, 5])]", "n": 16, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1366, [0]), (15, [16, 0])]", "n": 43, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.8, "cvx_strict": 0.8}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1800, [16, 0]), (709, [0])]", "n": 36, "top": 10, "cert": 0.9, "strict": 0.9, "cvx": 1.0, "cvx_strict": 1.0}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1728, [16, 15]), (1950, [13])]", "n": 17, "top": 10, "cert": 0.5, "strict": 0.5, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(337, [16, 11]), (605, [9])]", "n": 32, "top": 11, "cert": 0.5454545454545454, "strict": 0.5454545454545454, "cvx": 0.8181818181818182, "cvx_strict": 0.8181818181818182}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(1134, [16, 3]), (1994, [15])]", "n": 21, "top": 10, "cert": 0.8, "strict": 0.6, "cvx": 0.9, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(413, [16, 2]), (706, [7])]", "n": 33, "top": 10, "cert": 0.3, "strict": 0.3, "cvx": 0.6, "cvx_strict": 0.6}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(2070, [9]), (570, [16, 11])]", "n": 28, "top": 10, "cert": 0.4, "strict": 0.4, "cvx": 0.9, "cvx_strict": 0.9}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(153, [16, 11]), (174, [11])]", "n": 29, "top": 10, "cert": 0.6, "strict": 0.6, "cvx": 0.7, "cvx_strict": 0.7}
+{"ds": "onet20k", "tp": "pi", "seed": 102, "q": "[(594, [12]), (838, [16, 3])]", "n": 20, "top": 10, "cert": 0.2, "strict": 0.2, "cvx": 0.6, "cvx_strict": 0.6}
