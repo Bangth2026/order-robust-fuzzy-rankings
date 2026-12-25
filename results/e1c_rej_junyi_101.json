@@ -1,0 +1,1 @@
+[{"ds": "junyi", "tp": "2p", "seed": 101, "got": 100, "tries": 130, "few": 30}, {"ds": "junyi", "tp": "3p", "seed": 101, "got": 100, "tries": 100}, {"ds": "junyi", "tp": "2i", "seed": 101, "got": 0, "tries": 20000, "few": 19825, "none": 175}, {"ds": "junyi", "tp": "pi", "seed": 101, "got": 0, "tries": 20000, "few": 19831, "none": 169}]

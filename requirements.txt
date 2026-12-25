@@ -1,0 +1,7 @@
+matplotlib==3.11.2
+numba==0.68.1
+numpy==2.5.3
+pandas==3.0.5
+python-sat==1.9.dev27
+scikit-learn==1.10.0
+scipy==1.18.1

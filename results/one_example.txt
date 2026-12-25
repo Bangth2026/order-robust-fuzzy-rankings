@@ -1,0 +1,3 @@
+links 5 families with a set 1 [0] 0s
+links 6 families with a set 0 [] 2s
+links 7 families with a set 0 [] 9s

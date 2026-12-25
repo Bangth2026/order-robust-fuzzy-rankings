@@ -1,0 +1,10 @@
+[4] products 35 families 2 with renaming 2 scales 7 largest increment 6 complete; 0s
+[2, 2] products 9 families 1 with renaming 1 scales 4 largest increment 2 complete; 0s
+[2, 2, 2, 2] products 81 families 17 with renaming 231 scales 526 largest increment 10 complete; 1s
+proof steps 784 last clause empty True all steps follow by unit propagation
+[5] products 126 families 80 with renaming 80 scales 166 largest increment 36 complete; 0s
+proof steps 166 last clause empty True all steps follow by unit propagation
+proof steps 1 last clause empty True all steps follow by unit propagation
+proof steps 1 last clause empty True all steps follow by unit propagation
+proof steps 784 last clause empty True all steps follow by unit propagation
+proof steps 166 last clause empty True all steps follow by unit propagation
