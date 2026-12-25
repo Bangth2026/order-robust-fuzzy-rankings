@@ -3,7 +3,7 @@ import subprocess,sys,os,gzip,shutil,time
 here=os.path.dirname(os.path.abspath(__file__)); P=os.path.join(here,'proofs'); t0=time.time(); bad=0
 if not os.path.exists(P+'/cert5.cnf'):
     with gzip.open(P+'/cert5.cnf.gz','rb') as a,open(P+'/cert5.cnf','wb') as b: shutil.copyfileobj(a,b)
-S=[('Table 2: axioms on all triples and the violated ranking (Theorem 6b)',['t_counterexample.py'],None),
+S=[('Table 3: axioms on all triples and the violated ranking (Theorem 6b)',['t_counterexample.py'],None),
 ('Six relations used twice: the set F (Theorem 6b)',['t_swap_check.py',P+'/six_relations_set_F.json'],'swaps violated: 0')]
 for m,f,n in(('4','four_links','4'),('2,2','two_relations_twice','2,2'),('2,2,2,2','four_relations_twice','2,2,2,2'),('5','five_links','5')):
     S+=[(f'Pattern {m}: list of minimal families is complete',['t_complete.py',m,f'{P}/families_{f}.txt'],'complete'),(f'Pattern {m}: stored refutation, checked without a solver',['t_check_rup.py',f'{P}/complete_{n}'],'all steps follow')]

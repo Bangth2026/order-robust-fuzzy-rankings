@@ -94,24 +94,25 @@ for by in('ds','tp','fam'):
 for b in(0,10): N[f'jy3_{b}']=f"{z[(z.ds=='junyi')&(z.tp=='3p')&(z.B==b)].c.mean():.1f}"
 N['s_wrong0']=str(int(q14[q14.eps==0].wrong.sum())); N['s_tot0']=f"{int(q14[q14.eps==0].c.sum()):,}"
 zs=[]
-for f in glob.glob(R+'e18s_*.json'): zs+=json.load(open(f))
+for f in glob.glob(R+'e30_[!r]*.json'): zs+=json.load(open(f))
 zs=pd.DataFrame([dict(mod=x['mod'],B=b,c=min(c,10),w=min(c,10)-min(o,10),q=(x['ds'],x['q'])) for x in zs for b,c,o,*_ in x['o']]); N['m_nq']=str(zs.q.nunique())
-for (m_,b),z in zs.groupby(['mod','B']): N[f'm_{m_}_{b}']=f'{z.c.mean():.1f}'; N[f'mw_{m_}_{b}']=f'{100*z.w.sum()/z.c.sum():.1f}'
+for (m_,b),z in zs.groupby(['mod','B']): N[f'm_{m_}_{b}']=f'{z.c.mean():.1f}'; zc_=globals().setdefault('zc_',{}); zc_[m_,b]=z.c.mean(); N[f'mw_{m_}_{b}']=f'{100*z.w.sum()/z.c.sum():.1f}'
+for b in(0,10): N[f'm_c{b}']=f"{zc_['one',b]-zc_['sep',b]:.1f}"
 # E17
-e17=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e17b_*.json')],ignore_index=True); p_=np.concatenate(e17.pr);c_=np.concatenate(e17.c).astype(bool);s_=np.concatenate(e17.s).astype(bool); w_=np.concatenate([np.full(len(x),1/len(x)) for x in e17.pr]); av=lambda m,x:np.average(x[m],weights=w_[m])
+e17=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e29_[!r]*.json')],ignore_index=True); p_=np.concatenate(e17.pr);c_=np.concatenate(e17.c).astype(bool);s_=np.concatenate(e17.s).astype(bool); w_=np.concatenate([np.full(len(x),1/len(x)) for x in e17.pr]); av=lambda m,x:np.average(x[m],weights=w_[m])
 N['g_nq']=str(len(e17)); N['g_cert']=pc(np.average(c_,weights=w_)); N['g_stable']=pc(np.average(s_,weights=w_)); N['g_su']=pc(np.average(s_&~c_,weights=w_)); N['g_su95']=pc(av(s_&~c_,p_<.95)); N['g_u95']=pc(av(~c_,p_<.95)); N['g_u50']=pc(av(~c_,p_<.5)); N['g_all95']=pc(np.average(p_<.95,weights=w_)); N['g_u100']=pc(av(~c_,p_>=1))
-d20=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e20b_*.json')])
-T=['| Graph | Open, ±0.05 | Certi- fied, ±0.05 | Margin, ±0.05 | At equal margin, ±0.05 | Open, ±0.10 | Certi- fied, ±0.10 | Margin, ±0.10 | At equal margin, ±0.10 | Certified but tied |','|:--|'+'--:|'*9]; md_=[]
+d20=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e32_[!r]*.json')])
+T=['| Graph | Open, ±0.05 | Certi- fied, ±0.05 | Margin, ±0.05 | At equal margin, ±0.05 | Open, ±0.10 | Certi- fied, ±0.10 | Margin, ±0.10 | At equal margin, ±0.10 | Certified but tied |','|:--|'+'--:|'*9]; md_=[]; mg_=[]
 for d_ in('cn15k','junyi','onet20k','ppi5k'):
     y=d20[(d20.ds==d_)&d20.cert&(d20.e==.05)]; o_=[]
     for e in(.05,.1):
-        x=d20[(d20.ds==d_)&(d20.e==e)&~d20.tie]; c=x[x.cert]; m=x.sort_values('margin',ascending=False,kind='stable')[:len(c)]; assert m.stay.mean()>=c.stay.mean()
+        x=d20[(d20.ds==d_)&(d20.e==e)&~d20.tie]; c=x[x.cert]; m=x.sort_values('margin',ascending=False,kind='stable')[:len(c)]; mg_.append(m.stay.mean()-c.stay.mean())
         z=x.assign(b=pd.qcut(x.margin,10,labels=False,duplicates='drop')).groupby(['b','cert']).stay.agg(['mean','size']).unstack(); w=np.minimum(z['size'][True].fillna(0),z['size'][False].fillna(0)); md=np.nansum((z['mean'][True]-z['mean'][False])*w)/w.sum(); md_.append(md)
-        o_+=[pc(x[~x.cert].stay.mean())+'%',f'{100*c.stay.mean():.1f}%',f'{100*m.stay.mean():.1f}%',f'{100*md:+.0f}'.replace('+0','0')]
+        o_+=[pc(x[~x.cert].stay.mean())+'%',f'{100*c.stay.mean():.1f}%',f'{100*m.stay.mean():.1f}%',f'{100*md:+.0f}'.replace('+0','0').replace('-0','0')]
     T.append(f'| {NAME[d_]} | '+' | '.join(o_)+f' | {pc(y.tie.mean())}% |'); 
     if y.tie.any(): N[f'ts_{d_}']=pc(y[y.tie].stay.mean())
 N['md_min']=f'{100*min(md_):.0f}'; N['md_max']=f'{100*max(md_):.0f}'
-N['tabN']='\n'.join(T)
+N['tabN']='\n'.join(T); N['mg_ge']=str(sum(v>=0 for v in mg_)); N['mg_n']=str(len(mg_)); N['mg_min']=f'{100*min(mg_):+.1f}'; N['mg_max']=f'{100*max(mg_):+.1f}'
 N['fall15']=pc(np.nan_to_num((gr['fall_1.5'].mean()/gr.fall_None.mean())).mean()); N['fall2']=pc((gr['fall_2'].mean()/gr.fall_None.mean()).mean())
 N['mix1']=str(int(e1.mix_None.sum())); N['lp1']=f"{int(e1.lp_None.sum()):,}"; N['topn']=f"{e1.groupby(['ds','tp']).top.mean().min():.0f} to {e1.groupby(['ds','tp']).top.mean().max():.0f}"
 # E12
@@ -166,9 +167,6 @@ for n in S:
     for i,b in enumerate((10,20,40,80,160,320)): N[f'c{b}_{n}']=f3(np.mean(e5[n]['random'],0)[i]); N[f'wr{b}_{n}']=f3(np.mean(e8[n]['random'],0)[i+1])
 e6=pd.DataFrame(json.load(open(R+'e6.json'))); z=e6[e6.rep<3].groupby('ds')[['certified','wrong']].max(); N['pl_c']=str(z.certified.sum()); N['pl_w']=str(z.wrong.sum()); q=e6.groupby(['eps','m'])[['fit','nominal']].mean()
 N['pl_50']=f3(q.loc[(0,50),'fit']);N['pl_1000']=f3(q.loc[(0,1000),'fit']);N['pl_n']=f3(q.loc[(0,50),'nominal']);N['pl_e50']=f3(q.loc[(.2,50),'fit']);N['pl_e1000']=f3(q.loc[(.2,1000),'fit'])
-if __name__=='__main__':
-    for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)
-
 # E21 respondents outside the model, E22 margin
 e_=[]
 for f in glob.glob(R+'e21_*.json'): e_+=json.load(open(f))
@@ -182,12 +180,12 @@ for f in glob.glob(R+'e24_*.json'): z24+=json.load(open(f))
 N['k_rep']=pc(KD[1]/KD.sum()); N['k_all']=f'{int(KD.sum()):,}'
 z24=pd.DataFrame([dict(s=x['s'],B=o[0],st=o[7]) for x in z24 for o in x['o']])
 for (a_,b_),v in z24.groupby(['s','B']).st.mean().items(): N[f'str_{a_}_{b_}']=f'{v:.1f}'
-e23=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e23_*.json')]); g4=e23[e23.ds!='nl27k'].groupby(['ds','tp'])[['one','sep','one_s','sep_s']].mean().mean()
+e23=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e31_[!r]*.json')]); e23=e23[e23.groupby(['ds','tp']).one.transform('size')>=10]; g4=e23.groupby(['ds','tp'])[['one','sep','one_s','sep_s']].mean().mean()
 for c_ in g4.index: N[f'r_{c_}']=pc(g4[c_])
-N['r_n']=str(len(e23[e23.ds!='nl27k'])); g5=e23.groupby(['ds','tp']).sep.mean(); N['r_on1']=pc(g5['onet20k','2p']); N['r_on0']=pc(e23.groupby(['ds','tp']).one.mean()['onet20k','2p'])
+N['r_n']=str(len(e23)); g5=e23.groupby(['ds','tp'])[['one','sep']].mean(); w5=(g5.one-g5.sep).idxmax(); N['r_worst']=NAME[w5[0]]+' '+w5[1]; N['r_w0']=pc(g5.sep[w5]); N['r_w1']=pc(g5.one[w5])
 N['fam_steps']=str(sum(1 for q_,x in q14[(q14.eps==0)&(q14.s=='committee')&(q14.B==0)].groupby('q') if x.fam.iloc[0]=='steps'))
 N['q_med']=f'{1000*np.median(QT):.0f}'; N['q_95']=f'{1000*np.quantile(QT,.95):.0f}'
-d22=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e22_*.json')]); o22=pd.DataFrame([(p,c,m,s) for _,x in d22.iterrows() for p,c,m,s in zip(x.pr,x.c,x.mg,x.s)],columns=['p','c','m','s']); o22['bad']=o22.p<.95; o22['r']=o22.m.rank(ascending=False,method='first')
+d22=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e29_[!r]*.json')]); o22=pd.DataFrame([(p,c,m,s) for _,x in d22.iterrows() for p,c,m,s in zip(x.pr,x.c,x.mg,x.s)],columns=['p','c','m','s']); o22['bad']=o22.p<.95; o22['r']=o22.m.rank(ascending=False,method='first')
 N['v_cert']=pc(o22.c.mean()); N['v_marg']=pc(o22[o22.r<=o22.c.sum()].bad.mean()); N['v_named']=pc(o22[o22.s].bad.mean()); N['v_nm']=pc(o22[o22.r<=o22.s.sum()].bad.mean()); N['v_nshare']=pc(o22.s.mean()); assert not o22[o22.c].bad.any()
 for v,l in(('full','f'),('nowordnet_nodirect','s')):
     for c,k_ in(('rel_full|rel_const_oneshape','fw'),('rel_affine|rel_const_oneshape','aw')):
@@ -232,3 +230,21 @@ _a=[]
 for f in glob.glob(R+'e18_*.json'): _a+=[x for x in json.load(open(f)) if x['eps']==0 and x['s']=='committee']
 for t_ in('2p','2i','3p'): v_=[x['o'][0][1] for x in _a if x['tp']==t_]; N['b0_'+t_]=f'{np.mean(v_):.1f}'; N['bn_'+t_]=str(len(v_))
 N['cvx_open']=str(100-int(N['cvx_mean']))
+# Table 5 (ties) and Supplement S1: shares by number of answers (S1f) and with a lower limit of 11 answers (S1g)
+for k_,ds_ in dict(gra=['junyi','onet20k'],con=['cn15k','ppi5k'],all=['junyi','onet20k','cn15k','ppi5k']).items(): N[k_+'_top']=f"{e1[e1.ds.isin(ds_)].groupby(['ds','tp']).top.mean().mean():.1f}"
+BN=[19,30,50,100,300,1500]; LB=['20 to 30','31 to 50','51 to 100','101 to 300','301 to 1,500']; COL=['cert_None','strict','cvx','cvx_strict']; T=['| Graphs | Answers | Queries | All scales | All scales, ties against | Convex | Convex, ties against |','|:--|:--|'+'--:|'*5]
+for k_,ds_ in GR.items():
+    x=e1[e1.ds.isin(ds_)]; x=x.assign(b=pd.cut(x.n,BN,labels=LB)); 
+    for i_,l_ in enumerate(LB): y=x[x.b==l_]; N[f'na_{k_}_{i_+1}']=pc(y.cert_None.mean()); T.append(f"| {', '.join(NAME[d] for d in ds_)} | {l_} | {len(y)} | "+' | '.join(pc(y[c].mean())+'%' for c in COL)+' |')
+N['tabNA']='\n'.join(T)
+e28=pd.concat([pd.read_json(f,lines=True) for f in glob.glob(R+'e28_[!r]*.jsonl')]); r28=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e28_rej_*.json')]).fillna(0).groupby(['ds','tp']).sum(); g28=e28.groupby(['ds','tp']); CL=['cert','strict','cvx','cvx_strict']
+T=['| Graph | Query | Draws | Kept | Mean answers | All scales | All scales, ties against | Convex | Convex, ties against | All scales, limit 20 |','|:--|:--|'+'--:|'*8]
+for d in order:
+    for t in tp:
+        if (d,t) not in g28.groups or (d,t) not in gr.groups: continue
+        x=g28.get_group((d,t)); assert len(x)==r28.kept[(d,t)]; T.append(f"| {NAME[d]} | {t} | {int(r28.draws[(d,t)]):,} | {len(x)} | {x.n.mean():.0f} | "+' | '.join(pc(x[c].mean())+'%' for c in CL)+f" | {pc(gr.cert_None.mean()[(d,t)])}% |")
+N['tabLow']='\n'.join(T); N['lo_up']=str(sum(g28.cert.mean()[i]>gr.cert_None.mean()[i] for i in gr.groups)); N['lo_n']=f"{len(e28):,}"; N['lo_extra']=', '.join(f'{NAME[d]} {t} {len(x)}' for (d,t),x in g28 if (d,t) not in gr.groups) or 'none'; m28=g28[CL].mean(); m28=m28[m28.index.isin(gr.groups)]
+for k_,ds_ in GR.items():
+    for c_,l_ in zip(CL,('o','os','c','cs')): N[f'lo_{k_}_{l_}']=pc(m28[m28.index.get_level_values(0).isin(ds_)][c_].mean())
+if __name__=='__main__':
+    for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)

@@ -1,0 +1,1 @@
+[{"ds": "cn15k", "tp": "2p", "draws": 61, "kept": 20, "few": 32, "none": 2, "many": 7}, {"ds": "cn15k", "tp": "2i", "draws": 3501, "few": 3448, "none": 24, "first": 9, "kept": 20}, {"ds": "cn15k", "tp": "3p", "draws": 79, "few": 33, "kept": 20, "many": 21, "none": 3, "first": 1, "ties": 1}]

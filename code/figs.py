@@ -12,7 +12,7 @@ for y,l,c in((4.9,('.519','.778'),C[0]),(1.1,('.556','.707'),C[1])):
 a.text(6.2,3.0,'product: .404 > .393\nminimum: .519 < .556',ha='center',va='center',fontsize=8.5); a.set_title('(a) One query, two answers',loc='left',fontsize=9)
 a=ax[1]; p=np.linspace(.3,5,200); u=lambda x:(-np.log(x))**p; d=(u(.556)+u(.707))-(u(.519)+u(.778)); a.axhline(0,color='#999',lw=.8); d=d/(u(.519)+u(.778)); a.plot(p,d,color='k')
 a.fill_between(p,0,d,where=d>0,color=C[0],alpha=.3);a.fill_between(p,0,d,where=d<0,color=C[1],alpha=.3); a.axvline(1,color='#999',ls=':'); a.text(1.05,min(d)*.6,'product',fontsize=8)
-a.set_xlabel('exponent p of the scale φ(x) = exp(−(−ln x)$^p$)'); a.set_ylabel('relative cost gap'); a.set_title('(b) The winner depends on the scale',loc='left',fontsize=9)
+a.set_xlabel('exponent p of the Aczél–Alsina t-norm'); a.set_ylabel('relative cost gap'); a.set_title('(b) The winner depends on the t-norm',loc='left',fontsize=9)
 print('flip p',p[np.argmax(np.sign(d)!=np.sign(d[0]))], d[0],d[-1]); fig.tight_layout();fig.savefig('fig1.png');plt.close()
 # Fig 2
 e=pd.concat([pd.read_json(f,lines=True) for f in glob.glob(R+'e1c_*.jsonl')]); rh=['1.1','1.25','1.5','2','4','None']; NM=dict(nl27k='NL27k',cn15k='CN15k',junyi='Junyi',onet20k='O*NET20K',ppi5k='PPI5k')

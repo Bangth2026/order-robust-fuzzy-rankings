@@ -15,7 +15,7 @@ This repeats all checks of the computer-assisted steps (about four minutes on on
 
 - `proofs`: lists of minimal families, the set F for six relations used twice, clauses and refutations, logs of the search on chains
 - `code`: all scripts; run them from this folder, they use relative paths
-- `results`: derived results of all experiments; `code/nums.py` computes every number quoted in the paper from them (`python3 nums.py`)
+- `results`: derived results of all experiments; `code/nums.py` computes every number quoted in the paper from them (`python3 nums.py`, about a minute)
 - `data`: where to put the public raw data
 
 The code was written and run with Claude (Anthropic), as declared in the paper.
@@ -24,18 +24,27 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 
 | Paper | Script | Results |
 |:--|:--|:--|
-| Table 3, Fig. 2, Table S1a | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
+| Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
+| lower limit of 11 answers, Table S1g | e28.py | e28_* |
+| certified without ties | e25.py | e25_*.jsonl |
+| separate scales per relation | e31.py | e31_* |
+| named and drawn t-norms, margin (Section 6.2, Supplement S8) | e29.py | e29_* |
+| k, chains of four links, run time (Table S1b) | e13.py | e13_* |
+| patterns with h >= 1 (Table S1c) | e26.py | e26_* |
 | Table S1d | t_synthetic.py | synthetic.jsonl |
 | example with four links on Junyi | e27.py | printed |
-| certified without ties | e25.py | e25_*.jsonl |
-| separate scales per relation | e23.py | e23* |
-| drawn and named t-norms, margin | e17b.py, e22.py | e22* |
-| k, chains of four links, run time | e13.py | e13_* |
-| patterns with h >= 1 | e26.py | e26_* |
-| ScaleAsk (Tables 4 and S7) | e18.py, e24.py | e18*, e24* |
-| noise in degrees (Table S6) | e20b.py | e20b* |
-| wrong replies, respondents who do not add costs | e18.py, e21.py | e18*, e21* |
-| ScaleFit (Supplement S3) | fit.py, e10.py, e16.py, e19.py, e5.py to e12.py | e10*, e16*, e19*, e12* |
+| agreement with a reference order (Table S2a) | e12.py, e12j.py | e12_* |
+| noise in degrees (Table S6) | e32.py | e32_* |
+| ScaleAsk (Section 6.3, Tables S7a and S7b, Fig. S1) | e18.py, e24.py | e18_*, e24_* |
+| wrong replies, respondents who do not add costs | e18.py, e21.py | e18_*, e21_* |
+| two relations with their own hidden scales (Supplement S7) | e30.py | e30_* |
+| figures | figs.py | |
+
+`sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
+
+Version 1.1.0 replaces the scripts e17b, e20b, e22, e23 and the last part of e18, whose samples ended after a fixed time, by e29 to e32, and adds e28. The old files are in version 1.0.0.
+
+The scripts fit.py, e2.py, e4prep.py to e11b.py, e16.py and e19.py and their results belong to work on learning scales from human ratings. It is no longer part of this paper, except that the proofs collected by e4prep.py are the input of e12.py.
 
 ## Checks for the theorems of "Which rankings survive every t-norm?"
 
