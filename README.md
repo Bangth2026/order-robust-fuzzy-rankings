@@ -17,6 +17,7 @@ This repeats all checks of the computer-assisted steps (about four minutes on on
 - `code`: all scripts; run them from this folder, they use relative paths
 - `results`: derived results of all experiments; `code/nums.py` computes every number quoted in the paper from them (`python3 nums.py`, about a minute)
 - `data`: where to put the public raw data
+- `other`: scripts and results that are not part of this paper (learned scales, path comparisons); see `other/README.md`
 
 The code was written and run with Claude (Anthropic), as declared in the paper.
 
@@ -25,7 +26,7 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | Paper | Script | Results |
 |:--|:--|:--|
 | Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
-| complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6 and S1h | e33.py | e33_*, e35_* |
+| complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6, S1h and S1i | e33.py | e33_*, e35_* |
 | description of the graphs, Table 3 | e34.py | e34_graphs.json |
 | lower limit of 11 answers, Table S1g | e28.py | e28_* |
 | certified without ties | e25.py | e25_*.jsonl |
@@ -37,20 +38,21 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | example with four links on Junyi | e27.py | printed |
 | agreement with a reference order (Table S2a) | e12.py, e12j.py | e12_* |
 | noise in degrees (Table S6) | e32.py | e32_* |
-| ScaleAsk (not part of the paper any more) | e18.py, e24.py | e18_*, e24_* |
-| ScaleAsk: wrong replies, respondents who do not add costs | e18.py, e21.py | e18_*, e21_* |
-| ScaleAsk: two relations with their own hidden scales | e30.py | e30_* |
 | figures | figs.py | |
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
 
-Version 1.3.0 adds the degree distributions of all four graphs and the control with degrees dealt at random (e33.py with a third and fourth argument), bootstrap intervals for the exchange of degrees, the example for convex generators after Proposition 3 (t_lists.py) and the bound of Theorem 7(e) (t_convex.py). ScaleAsk has left the paper; its scripts and results stay here.
+Version 1.4.2 adds the decomposition for convex generators and without the degrees of CN15k (Table S1i, in nums.py), a check that the factor of Theorem 7(e) is the best one for the pair in its proof (t_convex.py), and figures as PDF. Everything that belongs to other work has moved to the folder `other`; all numbers of the paper are unchanged.
+
+The releases v1.4.0 and v1.4.1 were made before these changes were merged. Both hold version 1.3.0 of the code.
+
+Version 1.3.0 adds the degree distributions of all four graphs and the control with degrees dealt at random (e33.py with a third and fourth argument), bootstrap intervals for the exchange of degrees, the example for convex generators after Proposition 3 (t_lists.py) and the bound of Theorem 7(e) (t_convex.py). ScaleAsk has left the paper.
 
 Version 1.2.0 adds e33, e34 and t_lists: labels that are complete for the whole list, the exchange of degree distributions between graphs, and the check of Proposition 3.
 
 Version 1.1.0 replaces the scripts e17b, e20b, e22, e23 and the last part of e18, whose samples ended after a fixed time, by e29 to e32, and adds e28. The old files are in version 1.0.0.
 
-The scripts fit.py, e2.py, e4prep.py to e11b.py, e16.py and e19.py and their results belong to work on learning scales from human ratings. It is no longer part of this paper, except that the proofs collected by e4prep.py are the input of e12.py.
+The scripts e2.py, e4prep.py, e5.py, e7feat.py, e11.py and fit.py come from work on learned scales. They stay in `code` because e12.py and e12j.py (Table S2a) load parts of them.
 
 ## Checks for the theorems of "Which rankings survive every t-norm?"
 
