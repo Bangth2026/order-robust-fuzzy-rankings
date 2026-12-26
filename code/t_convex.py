@@ -30,4 +30,11 @@ for _ in range(20000):
     a,b=np.sort(rng.uniform(0,1,2)); D=b-a; e=rng.uniform(0,D/2); x=(a+b)/2-e; t=np.append(rng.uniform(0,1,4),1.); w=rng.exponential(size=5); c=lambda d:(w*np.maximum(t-d,0)).sum()
     assert 2*c(x)<=(1+2*e/D)*(c(a)+c(b))+1e-12; n+=1
 print('bound of part (e) holds in',n,'random cases')
+for _ in range(300):                    # (e): for this pair the bound is the best factor: min cost(Q)/cost(P) over all convex generators, by a linear programme on kinks
+    a,b=np.sort(rng.uniform(.02,1,2)); D=b-a
+    if D<.02: continue
+    for e in D*np.array([.4,.1,.01,.001]):
+        x=(a+b)/2-e; t=np.union1d(np.linspace(0,1,41),[a,b,x,1.]); h=np.maximum(t-np.array([a,b,x])[:,None],0)
+        r=linprog(h[0]+h[1],A_eq=[2*h[2]],b_eq=[1],bounds=[(0,None)]*len(t)); assert r.status==0 and abs(r.fun-1/(1+2*e/D))<1e-7,(r.fun,1/(1+2*e/D))
+print('best factor of part (e) is 1/(1+2e/D): confirmed by linear programmes')
 u=lambda x:np.maximum(.7-x,0); print('hinge at 0.7: cost P',u(p).sum().round(4),'cost Q',u(q).sum().round(4))
