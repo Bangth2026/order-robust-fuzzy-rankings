@@ -24,7 +24,9 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 
 | Paper | Script | Results |
 |:--|:--|:--|
-| Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
+| Tables 5 and 6, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
+| complete labels (falls, stays) in Table 5; exchange of degrees, Table 7 | e33.py | e33_* |
+| description of the graphs, Table 4 | e34.py | e34_graphs.json |
 | lower limit of 11 answers, Table S1g | e28.py | e28_* |
 | certified without ties | e25.py | e25_*.jsonl |
 | separate scales per relation | e31.py | e31_* |
@@ -35,12 +37,14 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | example with four links on Junyi | e27.py | printed |
 | agreement with a reference order (Table S2a) | e12.py, e12j.py | e12_* |
 | noise in degrees (Table S6) | e32.py | e32_* |
-| ScaleAsk (Section 6.3, Tables S7a and S7b, Fig. S1) | e18.py, e24.py | e18_*, e24_* |
+| ScaleAsk (Supplement S7, Tables S7a and S7b, Fig. S1) | e18.py, e24.py | e18_*, e24_* |
 | wrong replies, respondents who do not add costs | e18.py, e21.py | e18_*, e21_* |
 | two relations with their own hidden scales (Supplement S7) | e30.py | e30_* |
 | figures | figs.py | |
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
+
+Version 1.2.0 adds e33, e34 and t_lists: labels that are complete for the whole list, the exchange of degree distributions between graphs, and the check of Proposition 3.
 
 Version 1.1.0 replaces the scripts e17b, e20b, e22, e23 and the last part of e18, whose samples ended after a fixed time, by e29 to e32, and adds e28. The old files are in version 1.0.0.
 
@@ -50,6 +54,7 @@ The scripts fit.py, e2.py, e4prep.py to e11b.py, e16.py and e19.py and their res
 
 | Script | Checks |
 |:--|:--|
+| t_lists.py | Proposition 3: the scale of the proof on all small cases, the two examples |
 | t_convex.py | Theorem 7: random comparison with the linear programme, the counterexamples and the example |
 | t_harmonic.py | Theorem 4: tight families and random search for patterns up to five links |
 | t_notest.py | Theorem 2: the numerical example, exponents from e^-9 to e^6 |
@@ -59,7 +64,7 @@ The scripts fit.py, e2.py, e4prep.py to e11b.py, e16.py and e19.py and their res
 | t_cycles.py | which of these families have a cycle (Supplement S4) |
 | t_criterion.py 5 proofs/families_five_links.txt | Theorem 5 applied to lists of families: 24 of 80 |
 | t_complete.py 5 proofs/families_five_links.txt | the lists of minimal families are complete, exact integer check; with a prefix it writes the clauses and a refutation, checked by t_check_rup.py prefix (proofs/complete_*, results/complete.txt) |
-| t_one.py proofs/families_five_links.txt | Theorem 5(b): the degree 1; example in the text and the count 13 of 80 (results/one_example.txt, results/five_top1.txt) |
+| t_one.py proofs/families_five_links.txt | Theorem S1 (Supplement S3): the degree 1; the example there and the count 13 of 80 (results/one_example.txt, results/five_top1.txt) |
 | t_five_chains.py | the 80 families on chains with 9 to 12 elements (logs proofs/chain_search/chain_five_*.txt) |
 | t_certificate.py 5 cert5, t_check_rup.py cert5 5 | certificate for Supplement S5 (proofs) and its checker, which uses no solver |
 | t_swap_cegis.py 5 400 | five relations twice: no swap-free set exists (complete search, about 20 s) |

@@ -246,5 +246,32 @@ for d in order:
 N['tabLow']='\n'.join(T); N['lo_up']=str(sum(g28.cert.mean()[i]>gr.cert_None.mean()[i] for i in gr.groups)); N['lo_n']=f"{len(e28):,}"; N['lo_extra']=', '.join(f'{NAME[d]} {t} {len(x)}' for (d,t),x in g28 if (d,t) not in gr.groups) or 'none'; m28=g28[CL].mean(); m28=m28[m28.index.isin(gr.groups)]
 for k_,ds_ in GR.items():
     for c_,l_ in zip(CL,('o','os','c','cs')): N[f'lo_{k_}_{l_}']=pc(m28[m28.index.get_level_values(0).isin(ds_)][c_].mean())
+# E33: complete labels (Table 5), description of the graphs (Table 4), exchanged degree distributions (Table 7)
+e33=[]
+for f in glob.glob(R+'e33_*.jsonl'): v_=f[:-6].split('e33_')[1].split('_'); e33.append(pd.read_json(f,lines=True).assign(seed=int(v_[1]),mp=v_[2] if len(v_)>2 else 'own'))
+e33=pd.concat(e33,ignore_index=True); o33=e33[e33.mp=='own']; g33=o33.groupby(['ds','tp']); assert len(o33)==len(e1)
+for a_,b_ in(('all_cert','cert_None'),('all_strict','strict'),('cvx_cert','cvx'),('cvx_strict','cvx_strict')): assert np.allclose(g33[a_].mean(),e1.groupby(['ds','tp'])[b_].mean())
+assert (o33.all_s==0).all() and (o33['all_?']==0).all()          # every answer that is not certified falls under a scale that was found
+N['l_answers']=f'{int(o33.top.sum()):,}'; N['l_allf']=f'{int(round((o33.all_f*o33.top).sum())):,}'; N['l_open']=str(int(round((o33['cvx_?']*o33.top).sum()))); N['l_stay_n']=f'{int(round((o33.cvx_s*o33.top).sum())):,}'
+i4=o33[o33.ds!='nl27k'].groupby(['ds','tp']); N['l_cs']=f'{100*i4.cvx_s.mean().mean():.1f}'; N['l_cf']=pc(i4.cvx_f.mean().mean()); N['l_csmax']=f'{100*i4.cvx_s.mean().max():.1f}'; N['l_rand']=pc(i4.all_random.mean().mean())
+for k_,ds_ in GR.items(): z_=o33[o33.ds.isin(ds_)].groupby(['ds','tp']); N[k_+'_cstay']=f'{100*z_.cvx_s.mean().mean():.1f}'; N[k_+'_cfall']=pc(z_.cvx_f.mean().mean())
+N['fall15x']=pc((gr['fall_1.5'].mean()/(1-gr.cert_None.mean())).mean())
+T=['| Graph | Query | Queries (distinct) | Certified [95%] | Range of samples | Strictly certified | Convex: certified [95%] | Convex: strictly | Convex: falls |','|:--|:--|'+'--:|'*7]
+for l_ in N['tab1'].split('\n')[2:]:
+    c_=[x.strip() for x in l_.strip('|').split('|')]; d_=[k for k,v in NAME.items() if v==c_[0]][0]; T.append('| '+' | '.join(c_[:6]+c_[7:]+[pc(g33.cvx_f.mean()[(d_,c_[1])])+'%'])+' |')
+N['tabL']='\n'.join(T)
+gs=pd.read_json(R+'e34_graphs.json').set_index('ds'); KD=dict(junyi='graded, expert ratings',onet20k='graded, survey ratings',cn15k='confidence',ppi5k='confidence',nl27k='confidence')
+T=['| Graph | Degrees are | Entities | Relations | Links | Distinct degrees | Links with degree 1 | Most common degree | Two links equal |','|:--|:--|'+'--:|'*7]
+for d_ in KD: r_=gs.loc[d_]; T.append(f"| {NAME[d_]} | {KD[d_]} | {int(r_.ent):,} | {int(r_.rel)} | {int(r_.links):,} | {int(r_.levels):,} | {100*r_.one:.1f}% | {pc(r_['mode'])}% | {r_.equal:.3f} |")
+N['tabG']='\n'.join(T)
+s33=100*e33[e33.ds!='nl27k'].groupby(['ds','mp','tp'])[['all_cert','all_strict','cvx_cert','cvx_strict']].mean().groupby(['ds','mp']).mean()
+T=['| Graph | Own degrees | Own, ties against | Degrees of CN15k | Degrees of CN15k, ties against | Degrees of O*NET20K | Degrees of O*NET20K, ties against |','|:--|'+'--:|'*6]
+for d_ in('junyi','onet20k','cn15k','ppi5k'):
+    c_=[]
+    for m_ in('own','cn15k','onet20k'):
+        i_=(d_,'own' if m_==d_ else m_); c_+=[f'{s33.all_cert[i_]:.0f}%',f'{s33.all_strict[i_]:.0f}%']; N[f'w_{d_}_{m_}'],N[f'ws_{d_}_{m_}']=c_[-2][:-1],c_[-1][:-1]
+    T.append(f'| {NAME[d_]} | '+' | '.join(c_)+' |')
+N['tabW']='\n'.join(T)
+r5=100*e33[e33.ds!='nl27k'].groupby(['ds','mp','seed','tp']).all_cert.mean().groupby(['ds','mp','seed']).mean().unstack(); N['w_rng']=f'{(r5.max(axis=1)-r5.min(axis=1)).max():.0f}'
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)
