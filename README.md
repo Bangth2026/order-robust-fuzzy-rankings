@@ -42,9 +42,9 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
 
-Version 1.4.1 adds the decomposition for convex generators and without the degrees of CN15k (Table S1i, in nums.py), a check that the factor of Theorem 7(e) is the best one for the pair in its proof (t_convex.py), and figures as PDF. Everything that belongs to other work has moved to the folder `other`; all numbers of the paper are unchanged.
+Version 1.4.2 adds the decomposition for convex generators and without the degrees of CN15k (Table S1i, in nums.py), a check that the factor of Theorem 7(e) is the best one for the pair in its proof (t_convex.py), and figures as PDF. Everything that belongs to other work has moved to the folder `other`; all numbers of the paper are unchanged.
 
-The release v1.4.0 was made before these changes were merged. It holds version 1.3.0 of the code.
+The releases v1.4.0 and v1.4.1 were made before these changes were merged. Both hold version 1.3.0 of the code.
 
 Version 1.3.0 adds the degree distributions of all four graphs and the control with degrees dealt at random (e33.py with a third and fourth argument), bootstrap intervals for the exchange of degrees, the example for convex generators after Proposition 3 (t_lists.py) and the bound of Theorem 7(e) (t_convex.py). ScaleAsk has left the paper.
 
