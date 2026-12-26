@@ -1,4 +1,4 @@
-import json,glob,numpy as np,pandas as pd
+import json,glob,math,numpy as np,pandas as pd
 import os; R=os.environ.get('RES','../results/')
 class Once(dict):                       # a key may be set only once to one value
     def __setitem__(s,k,v):
@@ -152,10 +152,22 @@ for k_,x_ in(('o',o4),('r',e35)):
         N[f'v_{k_}_{c_}_rng']=f'{XW[k_,c_][2]:.0f}'
 N['top_ppi'],N['top_ppi_r']=(f"{x_[(x_.ds=='ppi5k')&(x_.mp=='ppi5k')].groupby('tp').top.mean().mean():.1f}" for x_ in(o4,e35))
 def cell(k,c,i,j): m,B,_=XW[k,c]; l,h=np.quantile(B[i,j],[.025,.975]); return f'{m[i,j]:.0f}% [{l:.0f}, {h:.0f}]'
-H_=['| Ties | Graph | Own degrees | Own, dealt at random | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*6]; T=H_[:]; T2=['| Ties | Graph | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*4]
+SP={}                                   # own degrees, only equal ones separated (e33.py graph seed split)
+for c_ in('all_cert','all_strict','cvx_cert','cvx_strict'):
+    for i,d in enumerate(DS):
+        y=e33[(e33.ds==d)&(e33.mp=='split')]; w_=e33[(e33.ds==d)&(e33.mp=='own')]; assert len(y)==len(w_)==(e1.ds==d).sum(); v=100*y.groupby(['seed','tp'])[c_].mean().groupby('seed').mean()
+        SP[c_,d]=100*y.groupby('tp')[c_].mean().mean(),100*np.mean([boot(z,c_) for _,z in y.groupby('tp')],0),v.max()-v.min(),100*w_.groupby('tp')[c_].mean().mean()
+assert all(abs(SP[c_+'cert',d][0]-SP[c_+'strict',d][0])<.2 for d in DS for c_ in('all_','cvx_'))      # no ties are left
+sc_=lambda c,d: f'{SP[c,d][0]:.0f}% [{np.quantile(SP[c,d][1],.025):.0f}, {np.quantile(SP[c,d][1],.975):.0f}]'
+for d in DS: N['own_'+d]=f"{SP['all_cert',d][3]:.0f}"; N['spl_'+d]=f"{SP['all_cert',d][0]:.0f}"; N['owns_'+d]=f"{SP['all_strict',d][3]:.0f}"; N['ownc_'+d]=f"{SP['cvx_cert',d][3]:.0f}"; N['splc_'+d]=f"{SP['cvx_cert',d][0]:.0f}"
+for d in DS: N['spc_'+d]=f"{SP['cvx_cert',d][3]-SP['cvx_cert',d][0]:.0f}"
+v_=[SP['all_cert',d][0] for d in DS]; N['spl_min']=f'{min(v_):.0f}'; N['spl_max']=f'{max(v_):.0f}'; N['spl_mean']=f'{np.mean(v_):.0f}'; N['own_mean']=f"{np.mean([SP['all_cert',d][3] for d in DS]):.0f}"
+N['v_o_all_max_rng']=f"{max(max(XW[k_,c_][2] for k_ in 'or' for c_ in('all_cert','all_strict')),max(SP[c_,d][2] for c_ in('all_cert','all_strict') for d in DS)):.0f}"
+N['tabSc']='\n'.join(['| Graph | Own degrees | Own, ties separated | Own degrees, ties against |','|:--|--:|--:|--:|']+[f"| {NAME[d]} | {SP['cvx_cert',d][3]:.0f}% | {sc_('cvx_cert',d)} | {SP['cvx_strict',d][3]:.0f}% |" for d in DS])
+H_=['| Ties | Graph | Own degrees | Own, ties separated | Own, dealt at random | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*7]; T=H_[:]; T2=['| Ties | Graph | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*4]
 for c_,l_ in(('all_cert','for'),('all_strict','against')):
     for i,d_ in enumerate(DS):
-        T.append(f'| {l_} | {NAME[d_]} | {cell("o",c_,i,i)} | {cell("r",c_,i,i)} | '+' | '.join('own' if i==j else cell('o',c_,i,j) for j in range(4))+' |')
+        T.append(f'| {l_} | {NAME[d_]} | {cell("o",c_,i,i)} | {sc_(c_,d_)} | {cell("r",c_,i,i)} | '+' | '.join('own' if i==j else cell('o',c_,i,j) for j in range(4))+' |')
         T2.append(f'| {l_} | {NAME[d_]} | '+' | '.join(cell('r',c_,i,j) for j in range(4))+' |')
 N['tabW']='\n'.join(T); N['tabWr']='\n'.join(T2)
 # Table S1i: the same decomposition for convex generators, and without the degrees of CN15k; means of the other three graphs with their own degrees and with those of CN15k
@@ -171,5 +183,37 @@ for f_,c0 in(('all scales','all_'),('convex','cvx_')):
             N[f'own3_{k_}_{c_}']=f'{np.mean([m_[i,i] for i in I3]):.0f}'; N[f'cn3_{k_}_{c_}']=f'{np.mean([m_[i,2] for i in I3]):.0f}'
             T.append(f"| {f_} | {l_} | {h_} | {N[f'v_{k_}_{c_}_source']} | {N[f'v_{k_}_{c_}_graph']} | {N[f'v_{k_}_{c_}_rest']} | {N[f'x_{k_}_{c_}_source']} | {N[f'x_{k_}_{c_}_graph']} |")
 N['tabV']='\n'.join(T)
+# chains of four links without the graph that has eight queries only
+z_=d13[d13.ds!='ppi5k'].groupby(['m','ds']).cert10.mean().groupby(level=0).mean(); N['k3_4']=pc(z_[4]); N['k3_2']=pc(z_[2])
+# E37: other spreads of the exponents of the drawn t-norms (Supplement S7)
+T=['| Spread of ln exponent | 95% of the exponents | Uncertified answers that leave | Answers without a certificate that pass the named t-norms and leave | Answers chosen by margin that leave |','|:--|:--|--:|--:|--:|']
+for sd_ in(.35,.7,1.4):
+    z_=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+(f'e37_{sd_}_*.json' if sd_!=.7 else 'e29_[!r]*.json'))],ignore_index=True); assert len(z_)==len(e17)
+    p_=np.concatenate(z_.pr); c_=np.concatenate(z_.c).astype(bool); s_=np.concatenate(z_.s).astype(bool); w_=np.concatenate([np.full(len(x),1/len(x)) for x in z_.pr]); m_=pd.Series(np.concatenate(z_.mg)).rank(ascending=False,method='first').values<=c_.sum(); assert (p_[c_]>=1).all()
+    T.append(f"| {sd_} | {np.exp(-1.96*sd_):.2f} to {np.exp(1.96*sd_):.1f} | {pc(np.average(p_[~c_]<.95,weights=w_[~c_]))}% | {pc(np.average(p_[s_&~c_]<.95,weights=w_[s_&~c_]))}% | {pc((p_[m_]<.95).mean())}% |")
+N['tabSD']='\n'.join(T)
+# E36: scores of a link predictor (Tables 7 and S8)
+e36=pd.concat([pd.read_json(f,lines=True) for f in sorted(glob.glob(R+'e36_*.jsonl'))],ignore_index=True); LN=dict(fb15k237='FB15k-237',codexm='CoDEx-M'); CN=dict(sigmoid='logistic',softmax='softmax')
+for c_ in('all_cert','all_strict','cvx_cert','cvx_strict','godel','true'): e36['m_'+c_]=e36[c_].map(np.mean)
+T=['| Graph | Degrees | Query | Queries | All scales [95%] | Convex generators [95%] | Same under the minimum |','|:--|:--|:--|--:|--:|--:|--:|']; T2=['| Graph | Degrees | Query | All scales, ties against | Convex, ties against | True in the full graph |','|:--|:--|:--|'+'--:|'*3]
+g36=e36.groupby(['ds','cal','tp'])
+for d_ in LN:
+    for c_ in CN:
+        for t_ in tp:
+            x=g36.get_group((d_,c_,t_)); a_,b_=(100*ci(x[k_]) for k_ in('m_all_cert','m_cvx_cert'))
+            T.append(f"| {LN[d_]} | {CN[c_]} | {t_} | {len(x)} | {pc(x.m_all_cert.mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc(x.m_cvx_cert.mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(x.m_godel.mean())}% |")
+            T2.append(f"| {LN[d_]} | {CN[c_]} | {t_} | {pc(x.m_all_strict.mean())}% | {pc(x.m_cvx_strict.mean())}% | {pc(x.m_true.mean())}% |")
+N['tabLP']='\n'.join(T); N['tabLPs']='\n'.join(T2); r_=g36[['m_all_cert','m_all_strict','m_cvx_cert','m_cvx_strict','m_godel']].mean()
+for c_ in CN:
+    for k_ in r_.columns: z_=r_.xs(c_,level='cal')[k_]; N[f'lp_{c_}_{k_[2:]}']=pc(z_.mean()); N[f'lp_{c_}_{k_[2:]}_min']=pc(z_.min()); N[f'lp_{c_}_{k_[2:]}_max']=pc(z_.max())
+    for t_ in tp: N[f'lp_{c_}_{t_}']=pc(r_.xs((c_,t_),level=('cal','tp')).m_all_cert.mean())
+for d_ in LN: j_=json.load(open(R+f'e36_train_{d_}.json')); N['lp_mrr_'+d_]=f3(j_['test']['mrr']); N['lp_h10_'+d_]=f3(j_['test']['hits10'])
+o36=pd.DataFrame([dict(cal=x.cal,ds=x.ds,tp=x.tp,c=c,t=t,m=m) for x in e36.itertuples() for c,t,m in zip(x.all_cert,x.true,x.margin)])
+for c_ in CN:
+    x=o36[o36.cal==c_]; m_=x.sort_values('m',ascending=False,kind='stable')[:int(x.c.sum())]; N[f'lt_{c_}_1'],N[f'lt_{c_}_0'],N[f'lt_{c_}_m']=pc(x[x.c==1].t.mean()),pc(x[x.c==0].t.mean()),pc(m_.t.mean()); y=x[x.tp=='2i']; N[f'li_{c_}_1'],N[f'li_{c_}_0']=pc(y[y.c==1].t.mean()),pc(y[y.c==0].t.mean())
+for t_ in tp: N[f'lp_{t_}']=pc(r_.xs(t_,level='tp').m_all_cert.mean())
+assert max((r_.m_all_cert-r_.m_all_strict).max(),(r_.m_cvx_cert-r_.m_cvx_strict).max())<.0005
+sh_={d_:json.load(open(R+f'e36_share_{d_}.json')) for d_ in LN}
+for c_ in CN: N['ps_'+c_]=' and '.join(f3(sh_[d_][c_]['score_quartiles'][1]) for d_ in LN)
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)

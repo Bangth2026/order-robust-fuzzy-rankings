@@ -5,6 +5,7 @@ falls: some scale of the family puts k or more answers strictly above the answer
   3 a mixed integer programme that looks for one scale under which k rivals win at the same time.
 stays: the programme shows that no such scale exists although the answer is not certified.
 usage: e33.py graph seed [map [shuffle]]   map=junyi|onet20k|cn15k|ppi5k: first give the graph the degree distribution of another graph (labels of steps 1 to 3 are then skipped).
+map=split: the graph keeps its own degrees, but equal ones are separated in random order by less than 1e-6 (Table 6, column "Own, ties split").
 The order of the links by degree is kept. With shuffle the degrees are dealt to the links at random instead, also if map is the graph itself (results/e35_*, Tables 6 and S1h)."""
 import sys,json,time
 from scipy.optimize import milp,LinearConstraint,Bounds
@@ -50,11 +51,12 @@ def programme(F,PA,riv):
 if __name__=='__main__':
     x,G=graph(n); rng=np.random.default_rng(1000+seed)
     if mp:
-        ref=np.sort(load(mp).w.values); w=x.w.values
+        ref=np.sort(load(n if mp=='split' else mp).w.values); w=x.w.values
         # one degree is drawn per link so that equal links of the target stay equal; ties of this graph are kept when they can be kept
         if sh: o=np.random.default_rng([seed,35]).permutation(len(w))+1
         else: o=pd.Series(w).rank(method='average').values if mp=='cn15k' else np.argsort(np.argsort(w+rng.uniform(0,1e-9,len(w))))+1
-        x=x.assign(w=ref[np.clip(((o-.5)/len(w)*len(ref)).astype(int),0,len(ref)-1)])
+        if mp=='split': x=x.assign(w=w-5e-7*np.random.default_rng([seed,36]).random(len(w)))   # degrees are multiples of 1e-6, so only equal ones change their order
+        else: x=x.assign(w=ref[np.clip(((o-.5)/len(w)*len(ref)).astype(int),0,len(ref)-1)])
         if n=='ppi5k': x['w']=x.groupby([x[['h','t']].min(1),'r',x[['h','t']].max(1)]).w.transform('first')
         G=FKG(x)
     K=G.K; lv=G.lv; U1=scales(K,G.u0,None,200,rng); pe=1+rng.exponential(1,60); lc=np.clip(lv,1e-9,1)
