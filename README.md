@@ -27,11 +27,13 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 |:--|:--|:--|
 | Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
 | complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6, S1h and S1i | e33.py | e33_*, e35_* |
+| equal degrees separated, Tables 6 and S1j | e33.py graph seed split | e33_*_split.jsonl |
+| scores of a link predictor, Section 6.3, Tables 7 and S8 | lp_train.py, e36.py, e36_share.py; t_predictor.py compares the labels with an exhaustive search on small graphs | e36_* |
 | description of the graphs, Table 3 | e34.py | e34_graphs.json |
 | lower limit of 11 answers, Table S1g | e28.py | e28_* |
 | certified without ties | e25.py | e25_*.jsonl |
 | separate scales per relation | e31.py | e31_* |
-| named and drawn t-norms, margin (Section 6.2, Supplement S7) | e29.py | e29_* |
+| named and drawn t-norms, margin (Section 6.2, Supplement S7) | e29.py; with a third argument other spreads of the exponents, Table S7 | e29_*, e37_* |
 | k, chains of four links, run time (Table S1b) | e13.py | e13_* |
 | patterns with h >= 1 (Table S1c) | e26.py | e26_* |
 | Table S1d | t_synthetic.py | synthetic.jsonl |
@@ -41,6 +43,8 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | figures | figs.py | |
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
+
+Version 1.5.0 adds Section 6.3 (scores of a link predictor: lp_train.py, e36.py, t_predictor.py), the separation of equal degrees (e33.py with `split`), other spreads of the drawn exponents (e29.py) and, in verify.py, the search that finds no example on chains with fewer than 13 elements.
 
 Version 1.4.2 adds the decomposition for convex generators and without the degrees of CN15k (Table S1i, in nums.py), a check that the factor of Theorem 7(e) is the best one for the pair in its proof (t_convex.py), and figures as PDF. Everything that belongs to other work has moved to the folder `other`; all numbers of the paper are unchanged.
 
@@ -69,7 +73,7 @@ The scripts e2.py, e4prep.py, e5.py, e7feat.py, e11.py and fit.py come from work
 | t_criterion.py 5 proofs/families_five_links.txt | Theorem 5 applied to lists of families: 24 of 80 |
 | t_complete.py 5 proofs/families_five_links.txt | the lists of minimal families are complete, exact integer check; with a prefix it writes the clauses and a refutation, checked by t_check_rup.py prefix (proofs/complete_*, results/complete.txt) |
 | t_one.py proofs/families_five_links.txt | Theorem S1 (Supplement S3): the degree 1; the example there and the count 13 of 80 (results/one_example.txt, results/five_top1.txt) |
-| t_five_chains.py | the 80 families on chains with 9 to 12 elements (logs proofs/chain_search/chain_five_*.txt) |
+| t_five_chains.py 5 3,4,5,6,7,8,9,10,11,12 | the 80 families on chains with 3 to 12 elements: none is violated (about half a minute; logs for 9 to 12 in proofs/chain_search) |
 | t_certificate.py 5 cert5, t_check_rup.py cert5 5 | certificate for Supplement S5 (proofs) and its checker, which uses no solver |
 | t_swap_cegis.py 5 400 | five relations twice: no swap-free set exists (complete search, about 20 s) |
 | t_swap.py 6 5, t_swap_check.py proofs/six_relations_set_F.json | six relations twice: search, and exhaustive check of the set |
