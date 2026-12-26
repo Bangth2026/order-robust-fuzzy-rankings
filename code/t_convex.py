@@ -1,5 +1,5 @@
 """Theorem 7 (convex generators): random check that partial sums of sorted degrees decide the relation exactly when h < 1, by comparison
-with the linear programme, the two counterexamples for h >= 1, and the example of Theorem 2(b). usage: t_convex.py"""
+with the linear programme, the two counterexamples for h >= 1, and the example of Theorem 7(d), and the bound of part (e). usage: t_convex.py"""
 import numpy as np
 from scipy.optimize import linprog
 rng=np.random.default_rng(1)
@@ -25,4 +25,9 @@ q=np.array([.5,.7,.9]); p=np.array([.599,.599,1.]); lam=np.exp(np.linspace(0,7,4
 with np.errstate(all='ignore'):
   for nm,g in dict(aa=lambda x:-np.log(x),dombi=lambda x:(1-x)/x,yager=lambda x:1-x).items():
     x=np.log(g(q)/g(q[:1])); y=np.log(np.maximum(g(p)/g(q[:1]),1e-300)); print(nm,'exponent >= 1: P at least as good for all',all(np.exp(l*y).sum()<=np.exp(l*x).sum()+1e-12 for l in lam))
+n=0                                     # (e): cost(Q)>=cost(P)/(1+2e/D) for two links and random convex generators with kinks t
+for _ in range(20000):
+    a,b=np.sort(rng.uniform(0,1,2)); D=b-a; e=rng.uniform(0,D/2); x=(a+b)/2-e; t=np.append(rng.uniform(0,1,4),1.); w=rng.exponential(size=5); c=lambda d:(w*np.maximum(t-d,0)).sum()
+    assert 2*c(x)<=(1+2*e/D)*(c(a)+c(b))+1e-12; n+=1
+print('bound of part (e) holds in',n,'random cases')
 u=lambda x:np.maximum(.7-x,0); print('hinge at 0.7: cost P',u(p).sum().round(4),'cost Q',u(q).sum().round(4))

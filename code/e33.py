@@ -1,14 +1,15 @@
-"""E33 (Table 4). Labels of top-10 answers for the queries of e1c.py, whose identifiers are in e1cq_*.jsonl, for all scales and for convex generators.
+"""E33 (Tables 4 and 6). Labels of top-10 answers for the queries of e1c.py, whose identifiers are in e1cq_*.jsonl, for all scales and for convex generators.
 certified: fewer than k rivals are not certified one at a time (Theorems 4 and 7).
 falls: some scale of the family puts k or more answers strictly above the answer. Search in three steps:
   1 random scales; 2 for all scales the critical scales of the rival proofs (Theorem 4), for convex generators all kinks max(t-d,0) and random sums of them;
   3 a mixed integer programme that looks for one scale under which k rivals win at the same time.
 stays: the programme shows that no such scale exists although the answer is not certified.
-usage: e33.py graph seed [map]   map=cn15k|onet20k|...: first give the graph the degree distribution of another graph (labels of step 1 and 2 are then skipped)"""
+usage: e33.py graph seed [map [shuffle]]   map=junyi|onet20k|cn15k|ppi5k: first give the graph the degree distribution of another graph (labels of steps 1 to 3 are then skipped).
+The order of the links by degree is kept. With shuffle the degrees are dealt to the links at random instead, also if map is the graph itself (results/e35_*, Tables 6 and S1h)."""
 import sys,json,time
 from scipy.optimize import milp,LinearConstraint,Bounds
 from sampler import *
-n,seed=sys.argv[1],int(sys.argv[2]); mp=sys.argv[3] if len(sys.argv)>3 else None; k=10; LIMIT=300
+n,seed=sys.argv[1],int(sys.argv[2]); mp=sys.argv[3] if len(sys.argv)>3 else None; sh=sys.argv[4:]==['shuffle']; k=10; LIMIT=300
 @nb.njit(cache=True)
 def covers(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] that is at least as large in every column
     out=np.zeros((len(A),len(B)),nb.boolean); m=C.shape[1]
@@ -51,13 +52,14 @@ if __name__=='__main__':
     if mp:
         ref=np.sort(load(mp).w.values); w=x.w.values
         # one degree is drawn per link so that equal links of the target stay equal; ties of this graph are kept when they can be kept
-        o=pd.Series(w).rank(method='average').values if mp=='cn15k' else np.argsort(np.argsort(w+rng.uniform(0,1e-9,len(w))))+1
+        if sh: o=np.random.default_rng([seed,35]).permutation(len(w))+1
+        else: o=pd.Series(w).rank(method='average').values if mp=='cn15k' else np.argsort(np.argsort(w+rng.uniform(0,1e-9,len(w))))+1
         x=x.assign(w=ref[np.clip(((o-.5)/len(w)*len(ref)).astype(int),0,len(ref)-1)])
         if n=='ppi5k': x['w']=x.groupby([x[['h','t']].min(1),'r',x[['h','t']].max(1)]).w.transform('first')
         G=FKG(x)
     K=G.K; lv=G.lv; U1=scales(K,G.u0,None,200,rng); pe=1+rng.exponential(1,60); lc=np.clip(lv,1e-9,1)
     U2=np.array([[(-np.log(lc))**p,((1-lc)/lc)**p,(1-lc)**p][i%3] for i,p in enumerate(pe)])
-    out=open(f'../results/e33_{n}_{seed}{"_"+mp if mp else ""}.jsonl','w'); t0=time.time(); C=collections.Counter()
+    out=open(f'../results/{"e35" if sh else "e33"}_{n}_{seed}{"_"+mp if mp else ""}.jsonl','w'); t0=time.time(); C=collections.Counter()
     for line in open(f'../results/e1cq_{n}_{seed}.jsonl'):
         z=json.loads(line); A=answers(G,eval(z['q'])); ts,V,off=pack(A); N=len(ts); al=np.arange(N); W=lv[V]
         base=cost(G.u0,V,off); rows=np.flatnonzero((base[None]<base[:,None]-1e-9).sum(1)<k); assert N==z['n'] and (mp or len(rows)==z['top'])
@@ -99,4 +101,4 @@ if __name__=='__main__':
                 lab[i]='f' if win>=k else 's' if gap is not None and gap<=1e-6 else '?'; C[f+lab[i]]+=1
             for c in 'cfs?': rec[f+'_'+c]=float((lab==c).mean())
         out.write(json.dumps(rec)+'\n')
-    print(n,seed,mp,dict(C),round(time.time()-t0),flush=True)
+    print(n,seed,mp,sh,dict(C),round(time.time()-t0),flush=True)

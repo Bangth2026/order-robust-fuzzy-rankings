@@ -1,5 +1,6 @@
 """Proposition 3: one scale under which all answers that are not certified win at once.
-(a) the scale of the proof is built for all answers a on small sets of levels and checked against every undominated proof; (b) the two examples, by linear programme."""
+(a) the scale of the proof is built for all answers a on small sets of levels and checked against every undominated proof; (b) the two examples, by linear programme;
+the example for convex generators after Proposition 3: each rival can win, both together cannot."""
 import itertools,random
 from fractions import Fraction as Fr
 from scipy.optimize import linprog
@@ -33,4 +34,9 @@ def gap(P,Q,L):
     r=linprog([0]*L+[-1],A_ub=A,b_ub=[0]*len(A),A_eq=[[1]*L+[0]],b_eq=[1],bounds=[(0,None)]*L+[(None,None)]); return -r.fun
 for P,Q,L in(([(0,3,5),(1,3,4)],[(0,4,4),(1,1,5),(2,2,2)],5),([(1,2,2,3)],[(0,0,3,3),(2,2,2,2)],3)):
     assert all(gap(P,[q],L)>1e-6 for q in Q) and gap(P,Q,L)<1e-9
+def cgap(P,Q):                                 # largest z with cost(Q)+z<=cost(P) for all Q, convex generators as sums of max(t-d,0)
+    T=sorted({d for p in [P]+Q for d in p}|{1.}); S=lambda p:[sum(max(t-d,0) for d in p) for t in T]
+    r=linprog([0]*len(T)+[-1],A_ub=[[x-y for x,y in zip(S(q),S(P))]+[1] for q in Q],b_ub=[0]*len(Q),A_eq=[[1]*len(T)+[0]],b_eq=[1],bounds=[(0,None)]*len(T)+[(None,None)]); return -r.fun
+P,Q=(.2,.5),[(.1,.7),(.3,.3)]
+assert all(cgap(P,[q])>1e-3 for q in Q) and abs(cgap(P,Q))<1e-9; print('example for convex generators confirmed')
 print('scale of the proof checked for',N,'answers; both examples confirmed')
