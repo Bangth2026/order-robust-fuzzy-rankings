@@ -3,7 +3,7 @@
   "description": "Python code, derived results and machine-checkable certificates for a paper on rankings of answers in fuzzy knowledge graphs that do not depend on the choice of the t-norm. Run python3 verify.py to repeat all checks of the computer-assisted proofs.",
   "upload_type": "software",
   "license": "MIT",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "creators": [{"name": "Truong, Hai Bang", "affiliation": "Saigon International University, Ho Chi Minh City, Vietnam", "orcid": "0000-0001-5094-3128"}],
   "keywords": ["t-norm", "copula", "additive generator", "ordinal scale", "fuzzy knowledge graph", "robust ranking"]
 }

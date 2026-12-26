@@ -8,11 +8,12 @@ S=[('Table 3: axioms on all triples and the violated ranking (Theorem 6b)',['t_c
 for m,f,n in(('4','four_links','4'),('2,2','two_relations_twice','2,2'),('2,2,2,2','four_relations_twice','2,2,2,2'),('5','five_links','5')):
     S+=[(f'Pattern {m}: list of minimal families is complete',['t_complete.py',m,f'{P}/families_{f}.txt'],'complete'),(f'Pattern {m}: stored refutation, checked without a solver',['t_check_rup.py',f'{P}/complete_{n}'],'all steps follow')]
 S+=[('Five relations used twice: scales and refutation, checked without a solver (Supplement S5)',['t_check_rup.py',P+'/cert5','5'],'all steps follow'),
-('Five links: 24 of 80 families violated (Theorem 5a)',['t_criterion.py','5',P+'/families_five_links.txt'],'violated by some t-norm: 24'),
-('Five links with the degree 1: 13 families left (Theorem 5b)',['t_one.py',P+'/families_five_links.txt'],'links 7 families with a set 13'),
+('Five links: 24 of 80 families violated (Theorem 5)',['t_criterion.py','5',P+'/families_five_links.txt'],'violated by some t-norm: 24'),
+('Five links with the degree 1: 13 families left (Theorem S1)',['t_one.py',P+'/families_five_links.txt'],'links 7 families with a set 13'),
 ('Cycles of Supplement S4',['t_cycles.py'],None),
 ('Harmonic criterion on random instances (Theorem 4)',['t_harmonic.py'],None),
 ('Example of Theorem 2',['t_notest.py'],None),
+('One scale for all rivals, and the two examples (Proposition 3)',['t_lists.py'],'both examples confirmed'),
 ('Convex generators (Theorem 7)',['t_convex.py'],'hinge at 0.7: cost P 0.202 cost Q 0.2'),
 ('Numbers of the paper computed from the stored results',['nums.py'],None)]
 for name,cmd,want in S:
