@@ -1,4 +1,4 @@
-"""E34 (Table 4). Description of the five graphs as they are read by fkg.load: duplicates merged, no loops, no links of degree 0."""
+"""E34 (Table 3). Description of the five graphs as they are read by fkg.load: duplicates merged, no loops, no links of degree 0."""
 import json
 from fkg import *
 r=[]

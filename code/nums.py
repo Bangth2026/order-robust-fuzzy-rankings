@@ -246,7 +246,7 @@ for d in order:
 N['tabLow']='\n'.join(T); N['lo_up']=str(sum(g28.cert.mean()[i]>gr.cert_None.mean()[i] for i in gr.groups)); N['lo_n']=f"{len(e28):,}"; N['lo_extra']=', '.join(f'{NAME[d]} {t} {len(x)}' for (d,t),x in g28 if (d,t) not in gr.groups) or 'none'; m28=g28[CL].mean(); m28=m28[m28.index.isin(gr.groups)]
 for k_,ds_ in GR.items():
     for c_,l_ in zip(CL,('o','os','c','cs')): N[f'lo_{k_}_{l_}']=pc(m28[m28.index.get_level_values(0).isin(ds_)][c_].mean())
-# E33: complete labels (Table 5), description of the graphs (Table 4), exchanged degree distributions (Table 7)
+# E33: complete labels (Table 4), description of the graphs (Table 3)
 e33=[]
 for f in glob.glob(R+'e33_*.jsonl'): v_=f[:-6].split('e33_')[1].split('_'); e33.append(pd.read_json(f,lines=True).assign(seed=int(v_[1]),mp=v_[2] if len(v_)>2 else 'own'))
 e33=pd.concat(e33,ignore_index=True); o33=e33[e33.mp=='own']; g33=o33.groupby(['ds','tp']); assert len(o33)==len(e1)
@@ -264,14 +264,30 @@ gs=pd.read_json(R+'e34_graphs.json').set_index('ds'); KD=dict(junyi='graded, exp
 T=['| Graph | Degrees are | Entities | Relations | Links | Distinct degrees | Links with degree 1 | Most common degree | Two links equal |','|:--|:--|'+'--:|'*7]
 for d_ in KD: r_=gs.loc[d_]; T.append(f"| {NAME[d_]} | {KD[d_]} | {int(r_.ent):,} | {int(r_.rel)} | {int(r_.links):,} | {int(r_.levels):,} | {100*r_.one:.1f}% | {pc(r_['mode'])}% | {r_.equal:.3f} |")
 N['tabG']='\n'.join(T)
-s33=100*e33[e33.ds!='nl27k'].groupby(['ds','mp','tp'])[['all_cert','all_strict','cvx_cert','cvx_strict']].mean().groupby(['ds','mp']).mean()
-T=['| Graph | Own degrees | Own, ties against | Degrees of CN15k | Degrees of CN15k, ties against | Degrees of O*NET20K | Degrees of O*NET20K, ties against |','|:--|'+'--:|'*6]
-for d_ in('junyi','onet20k','cn15k','ppi5k'):
-    c_=[]
-    for m_ in('own','cn15k','onet20k'):
-        i_=(d_,'own' if m_==d_ else m_); c_+=[f'{s33.all_cert[i_]:.0f}%',f'{s33.all_strict[i_]:.0f}%']; N[f'w_{d_}_{m_}'],N[f'ws_{d_}_{m_}']=c_[-2][:-1],c_[-1][:-1]
-    T.append(f'| {NAME[d_]} | '+' | '.join(c_)+' |')
-N['tabW']='\n'.join(T)
-r5=100*e33[e33.ds!='nl27k'].groupby(['ds','mp','seed','tp']).all_cert.mean().groupby(['ds','mp','seed']).mean().unstack(); N['w_rng']=f'{(r5.max(axis=1)-r5.min(axis=1)).max():.0f}'
+# Tables 6 and S1h: degree distributions of four graphs on the links of four graphs, dealt in the order of the links' own degrees (E33) or at random (E35)
+e35=pd.concat([pd.read_json(f,lines=True).assign(seed=int(f[:-6].split('_')[-2]),mp=f[:-6].split('_')[-1]) for f in sorted(glob.glob(R+'e35_*.jsonl'))],ignore_index=True)
+DS=['junyi','onet20k','cn15k','ppi5k']; o4=e33[e33.ds.isin(DS)].copy(); o4['mp']=np.where(o4.mp=='own',o4.ds,o4.mp); XW={}
+def shares(x,c):                        # mean over the query shapes for every graph (row) and source of the degrees (column), and 2,000 bootstrap copies
+    m=np.zeros((4,4)); B=np.zeros((4,4,2000)); r=0
+    for i,d in enumerate(DS):
+        for j,q in enumerate(DS):
+            y=x[(x.ds==d)&(x.mp==q)]; assert len(y)==(e1.ds==d).sum(); m[i,j]=100*y.groupby('tp')[c].mean().mean()
+            B[i,j]=100*np.mean([boot(z,c) for _,z in y.groupby('tp')],0); v=100*y.groupby(['seed','tp'])[c].mean().groupby('seed').mean(); r=max(r,v.max()-v.min())
+    return m,B,r
+def parts(m):                           # shares of the sum of squares: graph (rows), source of the degrees (columns), rest
+    g_=m.mean((0,1)); a_=4*((m.mean(1)-g_)**2).sum(0); b_=4*((m.mean(0)-g_)**2).sum(0); t_=((m-g_)**2).sum((0,1)); return np.array([a_,b_,t_-a_-b_])/t_
+for k_,x_ in(('o',o4),('r',e35)):
+    for c_ in('all_cert','all_strict'):
+        XW[k_,c_]=shares(x_,c_); q_=100*parts(XW[k_,c_][0]); w_=np.quantile(100*parts(XW[k_,c_][1]),[.025,.975],axis=1)
+        for i,l_ in enumerate(('graph','source','rest')): N[f'v_{k_}_{c_}_{l_}']=f'{q_[i]:.0f}% [{w_[0,i]:.0f}, {w_[1,i]:.0f}]'
+        N[f'v_{k_}_{c_}_rng']=f'{XW[k_,c_][2]:.0f}'
+N['top_ppi'],N['top_ppi_r']=(f"{x_[(x_.ds=='ppi5k')&(x_.mp=='ppi5k')].groupby('tp').top.mean().mean():.1f}" for x_ in(o4,e35))
+def cell(k,c,i,j): m,B,_=XW[k,c]; l,h=np.quantile(B[i,j],[.025,.975]); return f'{m[i,j]:.0f}% [{l:.0f}, {h:.0f}]'
+H_=['| Ties | Graph | Own degrees | Own, dealt at random | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*6]; T=H_[:]; T2=['| Ties | Graph | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*4]
+for c_,l_ in(('all_cert','for'),('all_strict','against')):
+    for i,d_ in enumerate(DS):
+        T.append(f'| {l_} | {NAME[d_]} | {cell("o",c_,i,i)} | {cell("r",c_,i,i)} | '+' | '.join('own' if i==j else cell('o',c_,i,j) for j in range(4))+' |')
+        T2.append(f'| {l_} | {NAME[d_]} | '+' | '.join(cell('r',c_,i,j) for j in range(4))+' |')
+N['tabW']='\n'.join(T); N['tabWr']='\n'.join(T2)
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)

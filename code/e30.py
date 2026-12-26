@@ -1,4 +1,4 @@
-"""E30: ScaleAsk when each of two relations has its own hidden scale (Supplement S7). Replaces the last part of e18.py, which stopped by the clock.
+"""E30: ScaleAsk when each of two relations has its own hidden scale (not part of the paper since version V6). Replaces the last part of e18.py, which stopped by the clock.
 usage: e30.py graph queries_per_shape"""
 import sys,json; n_,NQ=sys.argv[1],int(sys.argv[2]); from sampler import *
 src=open('e18.py').read(); BUD=[0,2,5,10,20]; k=10; NC=120

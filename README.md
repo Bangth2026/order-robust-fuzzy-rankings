@@ -24,25 +24,27 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 
 | Paper | Script | Results |
 |:--|:--|:--|
-| Tables 5 and 6, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
-| complete labels (falls, stays) in Table 5; exchange of degrees, Table 7 | e33.py | e33_* |
-| description of the graphs, Table 4 | e34.py | e34_graphs.json |
+| Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
+| complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6 and S1h | e33.py | e33_*, e35_* |
+| description of the graphs, Table 3 | e34.py | e34_graphs.json |
 | lower limit of 11 answers, Table S1g | e28.py | e28_* |
 | certified without ties | e25.py | e25_*.jsonl |
 | separate scales per relation | e31.py | e31_* |
-| named and drawn t-norms, margin (Section 6.2, Supplement S8) | e29.py | e29_* |
+| named and drawn t-norms, margin (Section 6.2, Supplement S7) | e29.py | e29_* |
 | k, chains of four links, run time (Table S1b) | e13.py | e13_* |
 | patterns with h >= 1 (Table S1c) | e26.py | e26_* |
 | Table S1d | t_synthetic.py | synthetic.jsonl |
 | example with four links on Junyi | e27.py | printed |
 | agreement with a reference order (Table S2a) | e12.py, e12j.py | e12_* |
 | noise in degrees (Table S6) | e32.py | e32_* |
-| ScaleAsk (Supplement S7, Tables S7a and S7b, Fig. S1) | e18.py, e24.py | e18_*, e24_* |
-| wrong replies, respondents who do not add costs | e18.py, e21.py | e18_*, e21_* |
-| two relations with their own hidden scales (Supplement S7) | e30.py | e30_* |
+| ScaleAsk (not part of the paper any more) | e18.py, e24.py | e18_*, e24_* |
+| ScaleAsk: wrong replies, respondents who do not add costs | e18.py, e21.py | e18_*, e21_* |
+| ScaleAsk: two relations with their own hidden scales | e30.py | e30_* |
 | figures | figs.py | |
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
+
+Version 1.3.0 adds the degree distributions of all four graphs and the control with degrees dealt at random (e33.py with a third and fourth argument), bootstrap intervals for the exchange of degrees, the example for convex generators after Proposition 3 (t_lists.py) and the bound of Theorem 7(e) (t_convex.py). ScaleAsk has left the paper; its scripts and results stay here.
 
 Version 1.2.0 adds e33, e34 and t_lists: labels that are complete for the whole list, the exchange of degree distributions between graphs, and the check of Proposition 3.
 
@@ -54,7 +56,7 @@ The scripts fit.py, e2.py, e4prep.py to e11b.py, e16.py and e19.py and their res
 
 | Script | Checks |
 |:--|:--|
-| t_lists.py | Proposition 3: the scale of the proof on all small cases, the two examples |
+| t_lists.py | Proposition 3: the scale of the proof on all small cases, the two examples, and the example for convex generators |
 | t_convex.py | Theorem 7: random comparison with the linear programme, the counterexamples and the example |
 | t_harmonic.py | Theorem 4: tight families and random search for patterns up to five links |
 | t_notest.py | Theorem 2: the numerical example, exponents from e^-9 to e^6 |

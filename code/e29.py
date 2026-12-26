@@ -1,4 +1,4 @@
-"""E29: do answers stay in the top 10 under seven named and 300 drawn t-norms (Section 6.2, Supplement S8). Queries as in Supplement S1.
+"""E29: do answers stay in the top 10 under seven named and 300 drawn t-norms (Section 6.2, Supplement S7). Queries as in Supplement S1.
 Replaces e17b.py and e22.py, which stopped by the clock. usage: e29.py graph queries"""
 import sys,json; from sampler import *
 n,NQ=sys.argv[1],int(sys.argv[2]); s=Sampler(n,np.random.default_rng(29)); G=s.G; k=10; g=np.random.default_rng(3)
