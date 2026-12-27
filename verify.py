@@ -14,9 +14,10 @@ S+=[('Five relations used twice: scales and refutation, checked without a solver
 ('Cycles of Supplement S4',['t_cycles.py'],None),
 ('Harmonic criterion on random instances (Theorem 4)',['t_harmonic.py'],None),
 ('Example of Theorem 2',['t_notest.py'],None),
-('One scale for all rivals, the two examples, and the example for convex generators (Proposition 3)',['t_lists.py'],'both examples confirmed'),
+('One scale for all rivals, the two examples, and the example for convex generators (Proposition 2)',['t_lists.py'],'both examples confirmed'),
 ('Convex generators (Theorem 7)',['t_convex.py'],'hinge at 0.7: cost P 0.202 cost Q 0.2'),
 ('Labels for the scores of a link predictor against an exhaustive search (Section 6.3)',['t_predictor.py'],'wrong 0'),
+('Labels for the scores of link predictors: two programs agree (Supplement S8)',['e38_check.py','stored'],'different 0'),
 ('Numbers of the paper computed from the stored results',['nums.py'],None)]
 for name,cmd,want in S:
     t=time.time(); r=subprocess.run([sys.executable]+cmd,cwd=here+'/code',capture_output=True,text=True); ok=r.returncode==0 and (want is None or want in r.stdout); bad+=not ok

@@ -10,7 +10,7 @@ The order of the links by degree is kept. With shuffle the degrees are dealt to 
 import sys,json,time
 from scipy.optimize import milp,LinearConstraint,Bounds
 from sampler import *
-n,seed=sys.argv[1],int(sys.argv[2]); mp=sys.argv[3] if len(sys.argv)>3 else None; sh=sys.argv[4:]==['shuffle']; k=10; LIMIT=300
+k=10; LIMIT=300
 @nb.njit(cache=True)
 def covers(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] that is at least as large in every column
     out=np.zeros((len(A),len(B)),nb.boolean); m=C.shape[1]
@@ -49,6 +49,7 @@ def programme(F,PA,riv):
     if r.x is None: return (None,None) if r.status!=2 else (-1.,None)
     return (r.x[-1] if r.status==0 else None),r.x[:nw]
 if __name__=='__main__':
+    n,seed=sys.argv[1],int(sys.argv[2]); mp=sys.argv[3] if len(sys.argv)>3 else None; sh=sys.argv[4:]==['shuffle']
     x,G=graph(n); rng=np.random.default_rng(1000+seed)
     if mp:
         ref=np.sort(load(n if mp=='split' else mp).w.values); w=x.w.values

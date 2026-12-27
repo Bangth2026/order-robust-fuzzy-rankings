@@ -16,11 +16,12 @@ a.set_xlabel('exponent p of the Aczél–Alsina t-norm'); a.set_ylabel('relative
 print('flip p',p[np.argmax(np.sign(d)!=np.sign(d[0]))], d[0],d[-1]); fig.tight_layout();[fig.savefig('Figure_1.'+s) for s in('pdf','png')];plt.close()
 # Fig 2
 e=pd.concat([pd.read_json(f,lines=True) for f in glob.glob(R+'e1c_*.jsonl')]); rh=['1.1','1.25','1.5','2','4','None']; NM=dict(nl27k='NL27k',cn15k='CN15k',junyi='Junyi',onet20k='O*NET20K',ppi5k='PPI5k')
-fig,ax=plt.subplots(1,4,figsize=(7.4,2.8),sharey=True); MK=['o','s','^','D','v']; LS=['-','--','-.',':',(0,(5,1,1,1,1,1))]
+fig,ax=plt.subplots(2,2,figsize=(7.2,6.0),sharey=True); ax=ax.ravel(); MK=['o','s','^','D','v']; LS=['-','--','-.',':',(0,(5,1,1,1,1,1))]
 for a,t in zip(ax,('2p','3p','2i','pi')):
     for i,d in enumerate(NM):
         x=e[(e.ds==d)&(e.tp==t)]
         if len(x)<5: continue
-        a.plot(range(6),[x['cert_'+r].mean() for r in rh],color=C[i],marker=MK[i],ls=LS[i],ms=3.5,lw=1.2,label=NM[d]); a.plot([6.3],[x.cvx.mean()],color=C[i],marker=MK[i],ms=5,mfc='white',ls='none')
-    a.axvline(5.65,color='#bbb',lw=.7); a.set_title(t,fontsize=9); a.set_xticks(list(range(6))+[6.3]); a.set_xticklabels(rh[:-1]+['order\nonly','cvx'],fontsize=6.5); a.set_xlabel('distortion ρ',fontsize=8); a.set_ylim(0,1.02); a.set_xlim(-.3,6.8)
-ax[0].set_ylabel('share of top-10 answers certified'); h,l=ax[0].get_legend_handles_labels(); fig.legend(h,l,ncol=5,loc='lower center',frameon=False,fontsize=8,handlelength=3); fig.tight_layout(rect=(0,.08,1,1)); [fig.savefig('Figure_2.'+s) for s in('pdf','png')];plt.close()
+        a.plot(range(6),[x['cert_'+r].mean() for r in rh],color=C[i],marker=MK[i],ls=LS[i],ms=5,lw=1.5,label=NM[d]); a.plot([6.3],[x.cvx.mean()],color=C[i],marker=MK[i],ms=6.5,mfc='white',ls='none')
+    a.axvline(5.65,color='#bbb',lw=.7); a.set_title(t,fontsize=11); a.set_xticks(list(range(6))+[6.3]); a.set_xticklabels(rh[:-1]+['order\nonly','cvx'],fontsize=9.5); a.tick_params(axis='y',labelsize=9.5); a.set_xlabel('distortion ρ',fontsize=10); a.set_ylim(0,1.03); a.set_xlim(-.3,6.8)
+for a in(ax[0],ax[2]): a.set_ylabel('share certified',fontsize=10)
+h,l=ax[0].get_legend_handles_labels(); fig.legend(h,l,ncol=5,loc='lower center',frameon=False,fontsize=10,handlelength=3); fig.tight_layout(rect=(0,.045,1,1)); [fig.savefig('Figure_2.'+s) for s in('pdf','png')];plt.close()
