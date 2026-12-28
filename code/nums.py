@@ -185,6 +185,14 @@ for f_,c0 in(('all scales','all_'),('convex','cvx_')):
 N['tabV']='\n'.join(T)
 # chains of four links without the graph that has eight queries only
 z_=d13[d13.ds!='ppi5k'].groupby(['m','ds']).cert10.mean().groupby(level=0).mean(); N['k3_4']=pc(z_[4]); N['k3_2']=pc(z_[2])
+# NL27k, which is left out of the averages: its own row of Table 6, and the averages with it
+NL={}
+for l_,x_ in(('own',e33[(e33.ds=='nl27k')&(e33.mp=='own')]),('spl',e33[(e33.ds=='nl27k')&(e33.mp=='split')]),('rnd',e35[(e35.ds=='nl27k')&(e35.mp=='nl27k')])):
+    if not len(x_): continue
+    assert len(x_)==(e1.ds=='nl27k').sum()
+    for c_ in('all_cert','all_strict','cvx_cert','cvx_strict'):
+        v_=100*np.mean([boot(z,c_) for _,z in x_.groupby('tp')],0); m_=100*x_.groupby('tp')[c_].mean().mean(); NL[l_,c_]=m_; N[f'nl_{l_}_{c_}']=f'{m_:.0f}'; N[f'nl_{l_}_{c_}_ci']=f'{m_:.0f}% [{np.quantile(v_,.025):.0f}, {np.quantile(v_,.975):.0f}]'
+for c_,l_ in(('cert_None','o'),('strict','os'),('cvx','c'),('cvx_strict','cs')): v_=g[c_].mean(); assert len(v_)==18; N['five_'+l_]=pc(v_.mean())
 # E37: other spreads of the exponents of the drawn t-norms (Supplement S7)
 T=['| Spread of ln exponent | 95% of the exponents | Uncertified answers that leave | Answers without a certificate that pass the named t-norms and leave | Answers chosen by margin that leave |','|:--|:--|--:|--:|--:|']
 for sd_ in(.35,.7,1.4):
@@ -251,7 +259,7 @@ if os.path.exists(R+'e40_2i.json'): e40=pd.read_json(R+'e40_2i.json'); N['s6_n']
 j39=pd.read_json(R+'e39_junyi.json'); z_=j39[(j39.m==2)&(j39.k==3)]; N['j_n']=str(len(z_)); N['j_dis']=str(int(z_.disagree.sum())); N['j_disp']=pc(z_.disagree.mean()); N['j_leave']=str(int(z_.leave.sum())); N['j_leavep']=pc(z_.leave.mean()); z_=j39[(j39.m==2)&(j39.k==10)]; N['j_dis10p']=pc(z_.disagree.mean()); N['j_leave10p']=pc(z_.leave.mean())
 # recorded links by query shape (Section 6.3 compares them with the scores of a predictor)
 for t_ in tp:
-    q_=gr.cert_None.mean().xs(t_,level='tp'); N['sh_'+t_]=pc(q_.mean()); N['shs_'+t_]=pc(gr.strict.mean().xs(t_,level='tp').mean()); y=e33[(e33.mp=='split')&(e33.tp==t_)]; N['shd_'+t_]=pc(y.groupby('ds').all_cert.mean().mean())
+    q_=gr.cert_None.mean().xs(t_,level='tp'); N['sh_'+t_]=pc(q_.mean()); N['shs_'+t_]=pc(gr.strict.mean().xs(t_,level='tp').mean()); y=e33[(e33.mp=='split')&(e33.tp==t_)&(e33.ds!='nl27k')]; N['shd_'+t_]=pc(y.groupby('ds').all_cert.mean().mean())
 # E41: how many comparisons need the harmonic criterion because the listed answer has several undominated proofs (Section 6.2, Tables 4 and S1l)
 e41=pd.concat([pd.DataFrame(json.load(open(f))) for f in sorted(glob.glob(R+'e41_*.json'))],ignore_index=True); e41['p_unc']=e41.unc_many/e41.unc; e41['p_pair']=e41.pairs_many/e41.pairs; e41['p_upair']=e41.upairs_many/e41.upairs
 T=['| Graph | Query | Certified, range of five samples | Listed answers with several proofs | Uncertified answers with several proofs | Pairs with a rival | Pairs without a certificate | Of these with several proofs | Largest number of proofs |','|:--|:--|'+'--:|'*7]
@@ -299,7 +307,7 @@ if glob.glob(R+'e42_seed*.jsonl'):
     x=se.groupby(['tp','ds','seed']).all_cert.mean().unstack(); N['se_spread']=f'{100*(x.max(axis=1)-x.min(axis=1)).max():.0f}'
     x=se[se.tp=='2p']; N['fr_med']=f'{np.median(np.concatenate(list(x.fronts))):.0f}'; N['fr_max']=str(int(max(map(max,x.fronts))))
 if glob.glob(R+'e42_bench_*.jsonl'):
-    be=rd('e42_bench_*.jsonl'); N['be_drop']=str(int(be.a.isna().sum())); N['be_n']=str(len(be)); T=['| Degrees | Query | Queries | All scales [95%] | Ties against | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|'+'--:|'*10]
+    be=rd('e42_bench_*.jsonl'); be['model']=be.model.fillna('complex') if 'model' in be else 'complex'; B2=be; be=be[(be.model=='complex')&be.cal.isin(['platt','qto'])]; N['be_drop']=str(int(be.a.isna().sum())); N['be_n']=str(len(be)); T=['| Degrees | Query | Queries | All scales [95%] | Ties against | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|'+'--:|'*10]
     for c_ in('platt','qto'):
         for t_ in tp:
             z_=be[(be.cal==c_)&(be.tp==t_)]; x=z_[z_.a.notna()]
@@ -310,6 +318,25 @@ if glob.glob(R+'e42_bench_*.jsonl'):
     N['tabBE']='\n'.join(T)
     z_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_cert.map(np.mean).mean()) for t_ in tp]; w_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_strict.map(np.mean).mean()) for t_ in tp]; N['be_q_lo'],N['be_q_hi'],N['bes_q_lo'],N['bes_q_hi']=min(z_,key=float),max(z_,key=float),min(w_,key=float),max(w_,key=float); N['be_q_drop']=str(int(be[be.cal=='qto'].a.isna().sum()))
     for t_ in tp: N['lpg_fb15k237_'+t_]=pc(k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp==t_)].m_all_cert.mean())
+    # the same published queries for the other predictor and for the softmax (Table S8g, second part)
+    T=['| Predictor | Degrees | Query | Queries | All scales [95%] | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|:--|'+'--:|'*9]; N['be_drop2']=str(int(B2[(B2.model=='transe')|(B2.cal=='softmax')].a.isna().sum()))
+    same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q))
+    for m_,c_ in(('transe','platt'),('complex','softmax'),('transe','softmax')):
+        for t_ in tp:
+            z_=B2[(B2.model==m_)&(B2.cal==c_)&(B2.tp==t_)]; x=z_[z_.a.notna()]
+            if not len(x): continue
+            assert len(z_)==100; m={k_:x[k_].map(np.mean) for k_ in('all_cert','cvx_cert','named')}; a_,b_=(100*ci(m[k_]) for k_ in('all_cert','cvx_cert')); q=z_[z_.quality.notna()].quality; d=q.map(lambda v:v[0][0]-v[1][0]); dd=ci(d); k_=f'{m_}_{c_}_{t_}'
+            N['b2_'+k_]=pc(m['all_cert'].mean()); N[f'b2_{k_}_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N[f'b2o_{k_}']=pc(k38[(k38.model==m_)&(k38.cal==c_)&(k38.ds=='fb15k237')&(k38.tp==t_)].m_all_cert.mean())
+            T.append(f"| {MN[m_]} | {CN[c_]} | {t_} | {len(x)} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(x.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {d.mean():.3f} [{dd[0]:.3f}, {dd[1]:.3f}] |")
+    N['tabB2']='\n'.join(T)
+    # shares for intersections by whether both links have the same relation, for every predictor and map in which all links have a predicted degree
+    T=['| Predictor | Degrees | Own queries, same relation | Own queries, two relations | Published, same relation | Published, two relations |','|:--|:--|'+'--:|'*4]; VS=[]; VT=[]
+    for m_,c_ in P3:
+        o_=k38[(k38.model==m_)&(k38.cal==c_)&(k38.tp=='2i')]; p_=B2[(B2.model==m_)&(B2.cal==c_)&(B2.tp=='2i')&B2.a.notna()]; e_=o_.q.map(same); r_=[o_.m_all_cert[e_].mean(),o_.m_all_cert[~e_].mean()]
+        if len(p_): e_=p_.q.map(same); v_=p_.all_cert.map(np.mean); r_+=[v_[e_].mean(),v_[~e_].mean()]
+        VS+=r_[0::2]; VT+=r_[1::2]; T.append(f'| {MN[m_]} | {CN[c_]} | '+' | '.join(pc(v)+'%' for v in r_)+' | n/a | n/a'*(len(r_)==2)+' |')
+    N['tabSR']='\n'.join(T); N['sr_same_lo'],N['sr_same_hi'],N['sr_two_lo'],N['sr_two_hi']=pc(min(VS)),pc(max(VS)),pc(min(VT)),pc(max(VT))
+    x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.tp=='2i')]; e_=x.q.map(same); N['sr_own_share']=pc(e_.mean())
     # intersections with the same relation in both links: our queries for FB15k-237 against the published ones, calibrated degrees
     same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q)); x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp=='2i')]; y=be[(be.cal=='platt')&(be.tp=='2i')&be.a.notna()]
     for n_,q_,v_ in(('own',x.q,x.m_all_cert),('pub',y.q,y.all_cert.map(np.mean))): e_=q_.map(same); N['rr_'+n_]=pc(e_.mean()); N[f'rr_{n_}_same']=pc(v_[e_].mean()); N[f'rr_{n_}_two']=pc(v_[~e_].mean())

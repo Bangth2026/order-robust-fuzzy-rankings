@@ -25,7 +25,7 @@ if __name__=='__main__':
     for f in sorted(glob.glob(f'../results/e1cq_{n}_*.jsonl')):
         for l,l2 in zip(open(f),open(f.replace('e1cq','e1c'))):
             x=json.loads(l); y=json.loads(l2); assert x['tp']==y['tp'] and x['n']==y['n']; ts,V,off=pack(answers(G,ast.literal_eval(x['q']))); assert len(ts)==x['n']
-            b=cost(G.u0,V,off); rows=np.flatnonzero((b[None]<b[:,None]-1e-9).sum(1)<10); assert len(rows)==x['top']
+            b=cost(G.u0,V,off); rows=np.flatnonzero((b[None]<b[:,None]-tol(n)).sum(1)<10); assert len(rows)==x['top']
             D=dom(V,off,rows); c=np.array(y['ord_c'],bool); assert (((~D).sum(1)<10)==c).all(); m=np.diff(off)[rows]>1; k=len(ts)-1; u=(~D).sum(1)
             R.append(dict(tp=x['tp'],top=len(rows),many=int(m.sum()),unc=int((~c).sum()),unc_many=int((m&~c).sum()),pairs=int(k*len(rows)),pairs_many=int(k*m.sum()),upairs=int(u.sum()),upairs_many=int(u[m].sum()),proofs=int(np.diff(off)[rows].max())))
     x=pd.DataFrame(R); x['s']=x.many/x.top; O=x.groupby('tp').agg(queries=('top','size'),top=('top','sum'),share=('s','mean'),many=('many','sum'),unc=('unc','sum'),unc_many=('unc_many','sum'),pairs=('pairs','sum'),pairs_many=('pairs_many','sum'),upairs=('upairs','sum'),upairs_many=('upairs_many','sum'),proofs=('proofs','max')).reset_index()

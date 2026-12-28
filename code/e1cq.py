@@ -7,7 +7,7 @@ from fkg import *
 n=sys.argv[1]; NQ=int(sys.argv[2]); seed=int(sys.argv[3]); rng=np.random.default_rng(seed)
 x=load(n)
 if n in('ppi5k',): x=pd.concat([x,x.rename(columns=dict(h='t',t='h'))]).groupby(['h','r','t'],as_index=False).w.max()
-G=FKG(x); k=10; K=G.K; print(n,len(x),K,flush=True)
+G=FKG(x); TOL=tol(n); k=10; K=G.K; print(n,len(x),K,flush=True)
 prob=x.w.values; keys=list(G.out); rin=collections.defaultdict(set)
 for h,r in keys: rin[h].add(r)
 def rndedge(): 
@@ -32,7 +32,7 @@ def query(tp):
         if not c: return None
         b=c[rng.integers(len(c))]; return [(h,[r,r2]),(b[0],[b[1]])]
 def topk(s,k):   # competition ranking on cost, ties kept
-    r=(s[None]<s[:,None]-1e-9).sum(1); return r<k
+    r=(s[None]<s[:,None]-TOL).sum(1); return r<k
 LIM=400000   # largest number of partial proofs in one step of the expansion
 class Big(Exception): pass
 def reach(G,h,rels):
@@ -51,7 +51,7 @@ def reach(G,h,rels):
     return cur
 import fkg; fkg.reach=reach
 @nb.njit(cache=True)
-def convex(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] with partial sums at least as large
+def convex(C,off,A,B,e):   # out[i,j]: every proof of B[j] has a proof of A[i] with partial sums at least as large
     out=np.zeros((len(A),len(B)),nb.boolean); m=C.shape[1]
     for i in range(len(A)):
         for j in range(len(B)):
@@ -61,7 +61,7 @@ def convex(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] wit
                 for p in range(off[A[i]],off[A[i]+1]):
                     ok=True
                     for c in range(m):
-                        if C[p,c]<C[q,c]-1e-9: ok=False;break
+                        if C[p,c]<C[q,c]-e: ok=False;break
                     if ok: break
                 if not ok: allq=False;break
             out[i,j]=allq

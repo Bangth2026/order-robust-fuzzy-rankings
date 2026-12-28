@@ -4,7 +4,7 @@ falls: some scale of the family puts k or more answers strictly above the answer
   1 random scales; 2 for all scales the critical scales of the rival proofs (Theorem 4), for convex generators all kinks max(t-d,0) and random sums of them;
   3 a mixed integer programme that looks for one scale under which k rivals win at the same time.
 stays: the programme shows that no such scale exists although the answer is not certified.
-usage: e33.py graph seed [map [shuffle]]   map=junyi|onet20k|cn15k|ppi5k: first give the graph the degree distribution of another graph (labels of steps 1 to 3 are then skipped).
+usage: e33.py graph seed [map [shuffle]]   map=junyi|onet20k|cn15k|ppi5k|nl27k: first give the graph the degree distribution of another graph (labels of steps 1 to 3 are then skipped).
 map=split: the graph keeps its own degrees, but equal ones are separated in random order by less than 1e-6 (Table 6, column "Own, ties split").
 The order of the links by degree is kept. With shuffle the degrees are dealt to the links at random instead, also if map is the graph itself (results/e35_*, Tables 6 and S1h)."""
 import sys,json,time
@@ -12,7 +12,7 @@ from scipy.optimize import milp,LinearConstraint,Bounds
 from sampler import *
 k=10; LIMIT=300
 @nb.njit(cache=True)
-def covers(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] that is at least as large in every column
+def covers(C,off,A,B,e):   # out[i,j]: every proof of B[j] has a proof of A[i] that is at least as large in every column
     out=np.zeros((len(A),len(B)),nb.boolean); m=C.shape[1]
     for i in range(len(A)):
         for j in range(len(B)):
@@ -22,7 +22,7 @@ def covers(C,off,A,B):   # out[i,j]: every proof of B[j] has a proof of A[i] tha
                 for p in range(off[A[i]],off[A[i]+1]):
                     ok=True
                     for c in range(m):
-                        if C[p,c]<C[q,c]-1e-9: ok=False;break
+                        if C[p,c]<C[q,c]-e: ok=False;break
                     if ok: break
                 if not ok: allq=False;break
             out[i,j]=allq
@@ -50,13 +50,15 @@ def programme(F,PA,riv):
     return (r.x[-1] if r.status==0 else None),r.x[:nw]
 if __name__=='__main__':
     n,seed=sys.argv[1],int(sys.argv[2]); mp=sys.argv[3] if len(sys.argv)>3 else None; sh=sys.argv[4:]==['shuffle']
-    x,G=graph(n); rng=np.random.default_rng(1000+seed)
+    x,G=graph(n); TOL=tol(n); rng=np.random.default_rng(1000+seed)
     if mp:
         ref=np.sort(load(n if mp=='split' else mp).w.values); w=x.w.values
         # one degree is drawn per link so that equal links of the target stay equal; ties of this graph are kept when they can be kept
         if sh: o=np.random.default_rng([seed,35]).permutation(len(w))+1
         else: o=pd.Series(w).rank(method='average').values if mp=='cn15k' else np.argsort(np.argsort(w+rng.uniform(0,1e-9,len(w))))+1
-        if mp=='split': x=x.assign(w=w-5e-7*np.random.default_rng([seed,36]).random(len(w)))   # degrees are multiples of 1e-6, so only equal ones change their order
+        if mp=='split' and n in DIGITS:                      # finer degrees: the links are ranked with equal degrees in random order, and the i-th highest loses i*1e-10, less than 2e-5 in all
+            r_=np.empty(len(w)); r_[np.lexsort((np.random.default_rng([seed,36]).random(len(w)),-w))]=np.arange(1,len(w)+1); x=x.assign(w=w-1e-10*r_)
+        elif mp=='split': x=x.assign(w=w-5e-7*np.random.default_rng([seed,36]).random(len(w)))   # degrees are multiples of 1e-6, so only equal ones change their order
         else: x=x.assign(w=ref[np.clip(((o-.5)/len(w)*len(ref)).astype(int),0,len(ref)-1)])
         if n=='ppi5k': x['w']=x.groupby([x[['h','t']].min(1),'r',x[['h','t']].max(1)]).w.transform('first')
         G=FKG(x)
@@ -65,10 +67,10 @@ if __name__=='__main__':
     out=open(f'../results/{"e35" if sh else "e33"}_{n}_{seed}{"_"+mp if mp else ""}.jsonl','w'); t0=time.time(); C=collections.Counter()
     for line in open(f'../results/e1cq_{n}_{seed}.jsonl'):
         z=json.loads(line); A=answers(G,eval(z['q'])); ts,V,off=pack(A); N=len(ts); al=np.arange(N); W=lv[V]
-        base=cost(G.u0,V,off); rows=np.flatnonzero((base[None]<base[:,None]-1e-9).sum(1)<k); assert N==z['n'] and (mp or len(rows)==z['top'])
+        base=cost(G.u0,V,off); rows=np.flatnonzero((base[None]<base[:,None]-TOL).sum(1)<k); assert N==z['n'] and (mp or len(rows)==z['top'])
         rec=dict(ds=n,tp=z['tp'],q=z['q'],n=N,top=len(rows))
         for f,X in(('all',V.astype(float)),('cvx',np.cumsum(W,1))):
-            M=covers(X,off,rows,al); T=covers(X,off,al,rows).T; nc=(~M).sum(1); cert=nc<k; tie=(M&T).sum(1)-1
+            M=covers(X,off,rows,al,TOL); T=covers(X,off,al,rows,TOL).T; nc=(~M).sum(1); cert=nc<k; tie=(M&T).sum(1)-1
             rec[f+'_cert']=float(cert.mean()); rec[f+'_strict']=float((nc+tie<k).mean())
             if mp: continue
             L=np.unique(V); lab=np.where(cert,'c','?')
@@ -94,7 +96,7 @@ if __name__=='__main__':
             for i in np.flatnonzero(lab=='?'):
                 a=rows[i]; PA=np.arange(off[a],off[a+1]); riv=[]
                 for b in np.flatnonzero(~M[i]):
-                    riv.append([q for q in range(off[b],off[b+1]) if not any((X[p]>=X[q]-1e-9).all() for p in PA)])
+                    riv.append([q for q in range(off[b],off[b+1]) if not any((X[p]>=X[q]-TOL).all() for p in PA)])
                 I=np.unique(np.r_[PA,[q for r in riv for q in r]]); pos_={p:j for j,p in enumerate(I)}; W_=W[I]
                 if f=='all': kn=np.unique(np.r_[W_.ravel()]); kn=kn[kn<1]; F=(W_[:,:,None]<=kn).sum(1).astype(float)
                 else: kn=np.unique(np.r_[W_.ravel(),1.]); kn=kn[kn>W_.min()]; F=np.maximum(kn-W_[:,:,None],0).sum(1)/(kn-W_.min())

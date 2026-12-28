@@ -27,10 +27,10 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 |:--|:--|:--|
 | Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
 | complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6, S1h, S1i and S1k | e33.py | e33_*, e35_* |
-| equal degrees separated, Tables 6 and S1j | e33.py graph seed split | e33_*_split.jsonl |
+| equal degrees separated, Tables 6 and S1j (NL27k: `split`, and `nl27k` as donor for degrees dealt at random) | e33.py graph seed split | e33_*_split.jsonl |
 | answers with several undominated proofs, Tables 4 and S1l | e41.py | e41_* |
 | scores of two link predictors, Section 6.3, Tables 7 and S8a to S8d | lp_train.py (ComplEx), lp_train_transe.py (TransE), e38.py; e40.py for step 6 on 2i | e36_train_*, e38_*, e40_* |
-| shift and temperature of the logistic map (Fig. 3, Table S8e), other training seeds (Table S8f), published test queries for FB15k-237 (Table S8g) | e42.py sweep, seeds, bench; lp_train.py with a seed as last argument | e42_*, e36_train_*_s1, _s2 |
+| shift and temperature of the logistic map (Fig. 3, Table S8e), other training seeds (Table S8f), published test queries for FB15k-237 (Tables S8g and S8h) | e42.py sweep, seeds, bench (with `transe` as last argument the second predictor); lp_train.py with a seed as last argument | e42_*, e36_train_*_s1, _s2 |
 | checks of these labels | e36.py is an independent program that bounds every last link and drops no proof, e38_check.py compares both; t_predictor.py compares with an exhaustive search on small graphs | e36_*.jsonl |
 | certificate and score margin on all queries of the Junyi graph, Section 7 | e39.py | e39_junyi.json |
 | description of the graphs, Table 3 | e34.py | e34_graphs.json |
@@ -47,6 +47,8 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | figures | figs.py | |
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
+
+Version 1.8.0 corrects the degrees of NL27k. The released file holds the scores before the normalisation of the UKGE paper, between 0.9 and 1; fkg.py now maps them linearly to [0.1, 1], which gives the mean (0.797) and standard deviation (0.242) reported there, and rounds them to twelve digits instead of six, because with six digits 28.5% of the links had degree 1 instead of 20.7%. All results for NL27k were computed again. NL27k is not part of any average, so the means over graphs are unchanged. New are its rows for separated and for randomly dealt degrees, the published test queries with TransE and with the softmax, and the shares of intersections with one and with two relations (nums.py). Bootstrap intervals can differ by one unit in the last digit from version 1.7.0, because the random numbers are drawn in another order. Version 1.7.0 was not released on its own.
 
 Version 1.7.0 adds the count of proofs per answer (e41.py), the family of logistic maps, two more training runs of ComplEx and the published test queries (e42.py), and paired bootstrap intervals for the MRR (nums.py). The theorems have new numbers: Theorem 5 of version 1.6.0 is now Theorem S1 of the supplement, Theorems 6 and 7 are Theorems 5 and 6, Theorem S1 is Theorem S2, Proposition 1 is Proposition S1 and Proposition 2 is Proposition 1. The notes on older versions below keep the numbers of their time. Versions 1.5.0 and 1.6.0 were not released on their own.
 

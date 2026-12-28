@@ -4,7 +4,7 @@ from fkg import *
 n=sys.argv[1]; NQ=int(sys.argv[2]); rng=np.random.default_rng(7)
 x=load(n)
 if n in('ppi5k',): x=pd.concat([x,x.rename(columns=dict(h='t',t='h'))]).groupby(['h','r','t'],as_index=False).w.max()
-G=FKG(x); k=10; K=G.K; print(n,len(x),K,flush=True)
+G=FKG(x); TOL=tol(n); k=10; K=G.K; print(n,len(x),K,flush=True)
 prob=x.w.values; keys=list(G.out); rin=collections.defaultdict(set)
 for h,r in keys: rin[h].add(r)
 def rndedge(): 
@@ -29,7 +29,7 @@ def query(tp):
         if not c: return None
         b=c[rng.integers(len(c))]; return [(h,[r,r2]),(b[0],[b[1]])]
 def topk(s,k):   # competition ranking on cost, ties kept
-    r=(s[None]<s[:,None]-1e-9).sum(1); return r<k
+    r=(s[None]<s[:,None]-TOL).sum(1); return r<k
 res=open(f'../results/e25_{n}.jsonl','w')
 Us={rho:scales(K,G.u0,rho,200,rng) for rho in(None,1.1,1.25,1.5,2,4)}
 for tp in('2p','3p','2i','pi'):
