@@ -3,9 +3,13 @@ u = -log phi(level) >= 0, non-increasing in level.  A proof is a sorted level ve
 import numpy as np,pandas as pd,glob,numba as nb,collections
 from scipy.optimize import linprog
 D='../data/'
+DIGITS=dict(nl27k=12)      # decimals that are kept; six for the other graphs, where this merges no degrees
+def tol(n): return 1e-13 if n=='nl27k' else 1e-9      # costs and sums of degrees closer than this are equal; below the smallest distance of two degrees
 def load(n):
     if n in('cn15k','nl27k','ppi5k'):
         x=pd.read_csv(D+f'ukge/data/{n}/data.tsv',sep='\t',header=None,names=['h','r','t','w'])
+        # the released file of NL27k holds degrees from 0.9 to 1; [0.9,1] -> [0.1,1] gives the scale of Chen et al. (2019), with their mean 0.797 and standard deviation 0.242
+        if n=='nl27k': assert x.w.min()>=.9; x['w']=1-9*(1-x.w)
     elif n=='onet20k':
         x=pd.concat([pd.read_csv(D+f'onet/{s}.tsv',sep='\t',header=None,names=['h','r','t','w']) for s in('train','val','test')])
     elif n=='junyi':
@@ -13,7 +17,7 @@ def load(n):
         ids={e:i for i,e in enumerate(sorted(set(y.Exercise_A)|set(y.Exercise_B)))}
         x=pd.DataFrame(dict(h=y.Exercise_A.map(ids),r=0,t=y.Exercise_B.map(ids),w=((y.Prerequisite_avg)/9).round(6)))
     x=x[(x.w>0)&(x.h!=x.t)].groupby(['h','r','t'],as_index=False).w.max()
-    x['w']=x.w.clip(upper=1).round(6)
+    x['w']=x.w.clip(upper=1).round(DIGITS.get(n,6))
     return x
 class FKG:
     def __init__(s,x,sym=False):

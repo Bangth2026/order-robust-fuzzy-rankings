@@ -1,5 +1,5 @@
-"""Theorem 7 (convex generators): random check that partial sums of sorted degrees decide the relation exactly when h < 1, by comparison
-with the linear programme, the two counterexamples for h >= 1, and the example of Theorem 7(d), and the bound of part (e). usage: t_convex.py"""
+"""Theorem 6 (convex generators): random check that partial sums of sorted degrees decide the relation exactly when h < 1, by comparison
+with the linear programme, the two counterexamples for h >= 1, and the example of Theorem 6(d), and the bound of part (e). usage: t_convex.py"""
 import numpy as np
 from scipy.optimize import linprog
 rng=np.random.default_rng(1)

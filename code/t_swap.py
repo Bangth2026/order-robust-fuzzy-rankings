@@ -1,4 +1,4 @@
-"""Theorem 6. For k relations used twice each: is there a monotone, swap-free set F of vectors in {-1,0,1}^k with 0 in F and t vectors
+"""Theorem 5. For k relations used twice each: is there a monotone, swap-free set F of vectors in {-1,0,1}^k with 0 in F and t vectors
 outside F that sum to 0? (v_r=+1: two links of the lower degree, -1: two of the higher, 0: one of each.)  usage: t_swap.py k t"""
 import itertools,sys,time,random
 from pysat.solvers import Cadical153

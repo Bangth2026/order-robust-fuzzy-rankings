@@ -1,4 +1,4 @@
-"""Certificate for Theorem 6(a), five relations used twice each. Rebuilds the search with integer scales that are checked exactly, writes the
+"""Certificate for Theorem 5(a), five relations used twice each. Rebuilds the search with integer scales that are checked exactly, writes the
 final clause set in DIMACS form and the list of excluding scales, and refutes the clause set with three solvers."""
 import itertools,sys,json,time,numpy as np
 from pysat.solvers import Solver

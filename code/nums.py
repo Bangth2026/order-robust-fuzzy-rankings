@@ -1,4 +1,4 @@
-import json,glob,numpy as np,pandas as pd
+import json,glob,math,re,numpy as np,pandas as pd
 import os; R=os.environ.get('RES','../results/')
 class Once(dict):                       # a key may be set only once to one value
     def __setitem__(s,k,v):
@@ -65,7 +65,7 @@ e23=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e31_[!r]*.
 for c_ in g4.index: N[f'r_{c_}']=pc(g4[c_])
 N['r_n']=str(len(e23)); g5=e23.groupby(['ds','tp'])[['one','sep']].mean(); w5=(g5.one-g5.sep).idxmax(); N['r_worst']=NAME[w5[0]]+' '+w5[1]; N['r_w0']=pc(g5.sep[w5]); N['r_w1']=pc(g5.one[w5])
 d22=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e29_[!r]*.json')]); o22=pd.DataFrame([(p,c,m,s) for _,x in d22.iterrows() for p,c,m,s in zip(x.pr,x.c,x.mg,x.s)],columns=['p','c','m','s']); o22['bad']=o22.p<.95; o22['r']=o22.m.rank(ascending=False,method='first')
-N['v_cert']=pc(o22.c.mean()); N['v_marg']=pc(o22[o22.r<=o22.c.sum()].bad.mean()); N['v_named']=pc(o22[o22.s].bad.mean()); N['v_nm']=pc(o22[o22.r<=o22.s.sum()].bad.mean()); N['v_nshare']=pc(o22.s.mean()); N['v_300']=pc((~o22[o22.p>=1].c).mean()); assert not o22[o22.c].bad.any()
+N['v_cert']=pc(o22.c.mean()); N['v_marg']=pc(o22[o22.r<=o22.c.sum()].bad.mean()); N['v_named']=pc(o22[o22.s].bad.mean()); N['v_nm']=pc(o22[o22.r<=o22.s.sum()].bad.mean()); N['v_nshare']=pc(o22.s.mean()); N['v_nu']=pc(o22[o22.s&~o22.c].bad.mean()); N['v_300']=pc((~o22[o22.p>=1].c).mean()); assert not o22[o22.c].bad.any()
 
 d13=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e13_*.json')]); d4=d13[d13.m==4]; N['nlp4']=f"{int(d4.nlp.sum()):,}"
 e26=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+'e26_*.json')]); N['e26_mix']='none' if e26.mix.sum()==0 else str(int(e26.mix.sum())); N['e26_lp']=f"{int(e26.lp.sum()):,}"; N['e26_pairs']=f"{int(e26.pairs.sum()):,}"
@@ -152,12 +152,24 @@ for k_,x_ in(('o',o4),('r',e35)):
         N[f'v_{k_}_{c_}_rng']=f'{XW[k_,c_][2]:.0f}'
 N['top_ppi'],N['top_ppi_r']=(f"{x_[(x_.ds=='ppi5k')&(x_.mp=='ppi5k')].groupby('tp').top.mean().mean():.1f}" for x_ in(o4,e35))
 def cell(k,c,i,j): m,B,_=XW[k,c]; l,h=np.quantile(B[i,j],[.025,.975]); return f'{m[i,j]:.0f}% [{l:.0f}, {h:.0f}]'
-H_=['| Ties | Graph | Own degrees | Own, dealt at random | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*6]; T=H_[:]; T2=['| Ties | Graph | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*4]
+SP={}                                   # own degrees, only equal ones separated (e33.py graph seed split)
+for c_ in('all_cert','all_strict','cvx_cert','cvx_strict'):
+    for i,d in enumerate(DS):
+        y=e33[(e33.ds==d)&(e33.mp=='split')]; w_=e33[(e33.ds==d)&(e33.mp=='own')]; assert len(y)==len(w_)==(e1.ds==d).sum(); v=100*y.groupby(['seed','tp'])[c_].mean().groupby('seed').mean()
+        SP[c_,d]=100*y.groupby('tp')[c_].mean().mean(),100*np.mean([boot(z,c_) for _,z in y.groupby('tp')],0),v.max()-v.min(),100*w_.groupby('tp')[c_].mean().mean()
+assert all(abs(SP[c_+'cert',d][0]-SP[c_+'strict',d][0])<.2 for d in DS for c_ in('all_','cvx_'))      # no ties are left
+sc_=lambda c,d: f'{SP[c,d][0]:.0f}% [{np.quantile(SP[c,d][1],.025):.0f}, {np.quantile(SP[c,d][1],.975):.0f}]'
+for d in DS: N['own_'+d]=f"{SP['all_cert',d][3]:.0f}"; N['spl_'+d]=f"{SP['all_cert',d][0]:.0f}"; N['owns_'+d]=f"{SP['all_strict',d][3]:.0f}"; N['ownc_'+d]=f"{SP['cvx_cert',d][3]:.0f}"; N['splc_'+d]=f"{SP['cvx_cert',d][0]:.0f}"
+for d in DS: N['spc_'+d]=f"{SP['cvx_cert',d][3]-SP['cvx_cert',d][0]:.0f}"
+v_=[SP['all_cert',d][0] for d in DS]; N['spl_min']=f'{min(v_):.0f}'; N['spl_max']=f'{max(v_):.0f}'; N['spl_mean']=f'{np.mean(v_):.0f}'; N['own_mean']=f"{np.mean([SP['all_cert',d][3] for d in DS]):.0f}"
+N['v_o_all_max_rng']=f"{max(max(XW[k_,c_][2] for k_ in 'or' for c_ in('all_cert','all_strict')),max(SP[c_,d][2] for c_ in('all_cert','all_strict') for d in DS)):.0f}"
+N['tabSc']='\n'.join(['| Graph | Own degrees | Own, ties separated | Own degrees, ties against |','|:--|--:|--:|--:|']+[f"| {NAME[d]} | {SP['cvx_cert',d][3]:.0f}% | {sc_('cvx_cert',d)} | {SP['cvx_strict',d][3]:.0f}% |" for d in DS])
+H_=['| Ties | Graph | Own degrees | Own, ties separated | Own, dealt at random | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*7]; T=H_[:]; T2=['| Ties | Graph | Junyi | O*NET20K | CN15k | PPI5k |','|:--|:--|'+'--:|'*4]
 for c_,l_ in(('all_cert','for'),('all_strict','against')):
     for i,d_ in enumerate(DS):
-        T.append(f'| {l_} | {NAME[d_]} | {cell("o",c_,i,i)} | {cell("r",c_,i,i)} | '+' | '.join('own' if i==j else cell('o',c_,i,j) for j in range(4))+' |')
+        T.append(f'| {l_} | {NAME[d_]} | {cell("o",c_,i,i)} | {sc_(c_,d_)} | {cell("r",c_,i,i)} | '+' | '.join('own' if i==j else cell('o',c_,i,j) for j in range(4))+' |')
         T2.append(f'| {l_} | {NAME[d_]} | '+' | '.join(cell('r',c_,i,j) for j in range(4))+' |')
-N['tabW']='\n'.join(T); N['tabWr']='\n'.join(T2)
+cut_=lambda L,l: '\n'.join('|'+x.split('|',2)[2] for x in L[:2]+[y for y in L[2:] if y.startswith(f'| {l} ')]); N['tabW']=cut_(T,'for'); N['tabWs']=cut_(T,'against'); N['tabWr']='\n'.join(T2)
 # Table S1i: the same decomposition for convex generators, and without the degrees of CN15k; means of the other three graphs with their own degrees and with those of CN15k
 T=['| Family | Ties | Order of the links | Degrees | Graph | Rest | Degrees, without CN15k column | Graph, without CN15k column |','|:--|:--|:--|--:|--:|--:|--:|--:|']; I3=[0,1,3]
 for f_,c0 in(('all scales','all_'),('convex','cvx_')):
@@ -171,5 +183,162 @@ for f_,c0 in(('all scales','all_'),('convex','cvx_')):
             N[f'own3_{k_}_{c_}']=f'{np.mean([m_[i,i] for i in I3]):.0f}'; N[f'cn3_{k_}_{c_}']=f'{np.mean([m_[i,2] for i in I3]):.0f}'
             T.append(f"| {f_} | {l_} | {h_} | {N[f'v_{k_}_{c_}_source']} | {N[f'v_{k_}_{c_}_graph']} | {N[f'v_{k_}_{c_}_rest']} | {N[f'x_{k_}_{c_}_source']} | {N[f'x_{k_}_{c_}_graph']} |")
 N['tabV']='\n'.join(T)
+# chains of four links without the graph that has eight queries only
+z_=d13[d13.ds!='ppi5k'].groupby(['m','ds']).cert10.mean().groupby(level=0).mean(); N['k3_4']=pc(z_[4]); N['k3_2']=pc(z_[2])
+# NL27k, which is left out of the averages: its own row of Table 6, and the averages with it
+NL={}
+for l_,x_ in(('own',e33[(e33.ds=='nl27k')&(e33.mp=='own')]),('spl',e33[(e33.ds=='nl27k')&(e33.mp=='split')]),('rnd',e35[(e35.ds=='nl27k')&(e35.mp=='nl27k')])):
+    if not len(x_): continue
+    assert len(x_)==(e1.ds=='nl27k').sum()
+    for c_ in('all_cert','all_strict','cvx_cert','cvx_strict'):
+        v_=100*np.mean([boot(z,c_) for _,z in x_.groupby('tp')],0); m_=100*x_.groupby('tp')[c_].mean().mean(); NL[l_,c_]=m_; N[f'nl_{l_}_{c_}']=f'{m_:.0f}'; N[f'nl_{l_}_{c_}_ci']=f'{m_:.0f}% [{np.quantile(v_,.025):.0f}, {np.quantile(v_,.975):.0f}]'
+for c_,l_ in(('cert_None','o'),('strict','os'),('cvx','c'),('cvx_strict','cs')): v_=g[c_].mean(); assert len(v_)==18; N['five_'+l_]=pc(v_.mean())
+# E37: other spreads of the exponents of the drawn t-norms (Supplement S7)
+T=['| Spread of ln exponent | 95% of the exponents | Uncertified answers that leave | Answers without a certificate that pass the named t-norms and leave | Answers chosen by margin that leave |','|:--|:--|--:|--:|--:|']
+for sd_ in(.35,.7,1.4):
+    z_=pd.concat([pd.DataFrame(json.load(open(f))) for f in glob.glob(R+(f'e37_{sd_}_*.json' if sd_!=.7 else 'e29_[!r]*.json'))],ignore_index=True); assert len(z_)==len(e17)
+    p_=np.concatenate(z_.pr); c_=np.concatenate(z_.c).astype(bool); s_=np.concatenate(z_.s).astype(bool); w_=np.concatenate([np.full(len(x),1/len(x)) for x in z_.pr]); m_=pd.Series(np.concatenate(z_.mg)).rank(ascending=False,method='first').values<=c_.sum(); assert (p_[c_]>=1).all()
+    T.append(f"| {sd_} | {np.exp(-1.96*sd_):.2f} to {np.exp(1.96*sd_):.1f} | {pc(np.average(p_[~c_]<.95,weights=w_[~c_]))}% | {pc(np.average(p_[s_&~c_]<.95,weights=w_[s_&~c_]))}% | {pc((p_[m_]<.95).mean())}% |")
+N['tabSD']='\n'.join(T)
+# E38, E40: scores of two link predictors (Tables 7 and S8a to S8d)
+e38=pd.concat([pd.read_json(f,lines=True) for f in sorted(glob.glob(R+'e38_*.jsonl'))],ignore_index=True); LN=dict(fb15k237='FB15k-237',codexm='CoDEx-M'); MN=dict(complex='ComplEx',transe='TransE'); CN=dict(sigmoid='logistic',platt='calibrated',softmax='softmax',qto='QTO')
+CE=[('complex',c) for c in CN]+[('transe','platt'),('transe','softmax')]; k38=e38[e38.a.notna()].copy(); KY=['ds','model','cal','tp']
+if not os.environ.get('PART'): assert (e38.groupby(KY).size()==100).all() and len(e38)==100*2*4*len(CE)
+for c_ in('all_cert','all_strict','all_fall','cvx_cert','cvx_strict','cvx_fall','named','named_uncut','min','true'): k38['m_'+c_]=k38[c_].map(np.mean)
+k38['m_leave']=k38.drawn.map(lambda x:np.mean(np.array(x)<.95)); k38['m_leave_cvx']=k38.drawn_cvx.map(lambda x:np.mean(np.array(x)<.95)); k38['m_none']=k38.all_cert.map(lambda x:float(sum(x)==0)); z_=k38[k38.tp=='2p']; N['s2_found']=pc(z_.m_all_fall.sum()/(1-z_.m_all_cert).sum()); w_=k38.tp.isin(['2p','2i']); k38.loc[w_,'m_all_fall']=1-k38.m_all_cert[w_]; k38['m_stay']=(1-k38.m_all_cert-k38.m_all_fall).clip(lower=0); k38['m_cstay']=1-k38.m_cvx_cert-k38.m_cvx_fall
+g38=k38.groupby(KY); r38=g38[[c for c in k38 if c.startswith('m_')]].mean(); a38=r38.groupby(level=['model','cal','tp']).mean()
+q38=e38[e38.quality.notna()].copy()
+for i,n_ in enumerate(('prod','min','luk')): q38['mrr_'+n_]=q38.quality.map(lambda x:x[i][0]); q38['h_'+n_]=q38.quality.map(lambda x:x[i][1])
+QC=['mrr_prod','mrr_min','mrr_luk','h_prod','h_min','h_luk']; rq=q38.groupby(KY)[QC].mean(); aq=rq.groupby(level=['model','cal','tp']).mean(); nq_=q38.groupby(KY).size()
+T=['| Predictor | Degrees | Query | All scales | No certified answer | Convex generators | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum |','|:--|:--|:--|'+'--:|'*7]
+for m_,c_ in CE:
+    for t_ in('2p','2i'):
+        if (m_,c_,t_) not in a38.index: continue
+        x=a38.loc[(m_,c_,t_)]; y=aq.loc[(m_,c_,t_)]; T.append(f"| {MN[m_]} | {CN[c_]} | {t_} | {pc(x.m_all_cert)}% | {pc(x.m_none)}% | {pc(x.m_cvx_cert)}% | {pc(x.m_named)}% | {pc(x.m_leave)}% | {f3(y.mrr_prod)} | {f3(y.mrr_min)} |")
+N['tabLP']='\n'.join(T)
+T=['| Graph | Predictor | Degrees | Query | Queries | All scales [95%] | falls | Convex [95%] | falls | Pass seven t-norms | before the cut | True in the full graph |','|:--|:--|:--|:--|'+'--:|'*8]; T2=['| Graph | Predictor | Degrees | Query | Queries | MRR, product | minimum | Łukasiewicz | Hits at 10, product | minimum | Łukasiewicz |','|:--|:--|:--|:--|'+'--:|'*7]
+for d_ in LN:
+    for m_,c_ in CE:
+        for t_ in tp:
+            i=(d_,m_,c_,t_)
+            if i not in r38.index: continue
+            x=g38.get_group(i); v=r38.loc[i]; a_,b_=(100*ci(x[k_]) for k_ in('m_all_cert','m_cvx_cert')); y=rq.loc[i]
+            T.append(f"| {LN[d_]} | {MN[m_]} | {CN[c_]} | {t_} | {len(x)} | {pc(v.m_all_cert)}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc(v.m_all_fall)}% | {pc(v.m_cvx_cert)}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(v.m_cvx_fall)}% | {pc(v.m_named)}% | {pc(v.m_named_uncut)}% | {pc(v.m_true)}% |")
+            T2.append(f"| {LN[d_]} | {MN[m_]} | {CN[c_]} | {t_} | {nq_[i]} | "+' | '.join(f3(y[q]) for q in QC)+' |')
+N['tabLPs']='\n'.join(T); N['tabLPq']='\n'.join(T2)
+P3=[x for x in CE if x[1]!='qto']; mc=a38.loc[[i for i in a38.index if i[:2] in P3]]                       # the rows of Table 7 in which every link has a predicted degree
+for t_ in tp: z_=mc.xs(t_,level='tp'); N['lp_'+t_]=pc(z_.m_all_cert.mean()); N['lp_none_'+t_]=pc(z_.m_none.mean()); N['lp_lo_'+t_]=pc(z_.m_all_cert.min()); N['lp_hi_'+t_]=pc(z_.m_all_cert.max()); N['lp_leave_'+t_]=pc(z_.m_leave.mean()); N['lp_named_'+t_]=pc(z_.m_named.mean())
+for (m_,c_),z_ in a38.groupby(level=['model','cal']):
+    for k_ in('m_all_cert','m_none','m_cvx_cert','m_named','m_leave','m_leave_cvx','m_min','m_all_fall','m_stay','m_cstay','m_all_strict','m_cvx_strict'): N[f'lp_{m_}_{c_}_{k_[2:]}']=pc(z_[k_].mean())
+    N[f'ps_{m_}_{c_}']=f"{k38[(k38.model==m_)&(k38.cal==c_)&(k38.tp=='2p')].score.median():.3g}"
+    y=aq.loc[(m_,c_)].mean(); [N.__setitem__(f'q_{m_}_{c_}_{k_}',f3(y[k_])) for k_ in QC]
+N['cv_open']=f'{100*r38[r38.index.get_level_values(3)!="2i"].m_cstay.max():.1f}'; N['lp_stay_max']=f'{100*r38.m_stay.max():.1f}'; N['lp_stay_mean']=f'{100*r38.m_stay.mean():.1f}'
+qo=e38[(e38.cal=='qto')]; N['qto_ties']=pc((qo.ones>=10).mean()); N['qto_drop']=str(int(qo.a.isna().sum())); N['qto_n']=str(len(qo)); N['lp_drop']=str(int(e38[e38.cal!='qto'].a.isna().sum())); kq=k38[k38.cal=='qto'].copy(); kq['m_ones']=[min(x.ones,len(x.a))/len(x.a) for x in kq.itertuples()]; kq['m_rest']=[(sum(x.all_cert)-min(x.ones,len(x.a)))/max(1,len(x.a)-x.ones) if x.ones<len(x.a) else np.nan for x in kq.itertuples()]     # answers of degree 1 are certified
+for t_,z_ in kq.groupby('tp'):
+    z_=z_.groupby('ds')[['m_all_cert','m_all_strict','m_none','m_leave','m_ones','m_rest','m_cvx_cert']].mean().mean()
+    for k_,v_ in z_.items(): N[f'qto_{t_}_{k_[2:]}']=pc(v_)
+for (d_,t_),z_ in qo.groupby(['ds','tp']): N[f'qto_ties_{d_}_{t_}']=pc((z_.ones>=10).mean())
+x_=k38[k38.cal!='qto']; N['lp_tie_gap']=pc((x_.m_all_cert-x_.m_all_strict).groupby([x_[k] for k in KY]).mean().max()); N['lp_tie_gapc']=pc((x_.m_cvx_cert-x_.m_cvx_strict).groupby([x_[k] for k in KY]).mean().max())
+z_=aq.reset_index(); N['q_win']=str(int((rq.mrr_prod>rq.mrr_min).sum())); N['q_all']=str(len(rq))
+o38=pd.DataFrame([(x.model,x.cal,x.ds,x.tp,c,t,m,s,p<.95,v,1/len(x.a)) for x in k38.itertuples() for c,t,m,s,p,v in zip(x.all_cert,x.true,x.margin,x.named,x.drawn,x.cvx_cert)],columns=['model','cal','ds','tp','c','t','m','s','bad','v','w'])
+N['lp_pass']=pc(o38.s.mean()); N['lp_pass_bad']=pc(o38[o38.s==1].bad.mean()); N['lp_unc_bad']=pc(o38[o38.c==0].bad.mean()); assert not o38[o38.c==1].bad.any()
+T=['| Predictor | Degrees | Certified | Not certified | Largest margins, same number |','|:--|:--|--:|--:|--:|']
+for m_,c_ in CE:
+    x=o38[(o38.model==m_)&(o38.cal==c_)]
+    if not len(x): continue
+    y=x.sort_values('m',ascending=False,kind='stable')[:int(x.c.sum())]; v=[pc(x[x.c==1].t.mean()),pc(x[x.c==0].t.mean()),pc(y.t.mean())]
+    for k_,u_ in zip('10m',v): N[f'lt_{m_}_{c_}_{k_}']=u_
+    T.append(f'| {MN[m_]} | {CN[c_]} | '+' | '.join(u+'%' for u in v)+' |')
+N['tabLT']='\n'.join(T)
+for d_ in LN:
+    for m_,s_ in(('complex',''),('transe','_transe')):
+        f=R+f'e36_train_{d_}{s_}.json'
+        if os.path.exists(f): j_=json.load(open(f)); N[f'lp_mrr_{m_}_'+d_]=f3(j_['test']['mrr']); N[f'lp_h10_{m_}_'+d_]=f3(j_['test']['hits10']); N[f'lp_ep_{m_}_'+d_]=str(j_['epochs'])
+if os.path.exists(R+'e40_2i.json'): e40=pd.read_json(R+'e40_2i.json'); N['s6_n']=str(int(e40[['stays','falls','open']].sum().sum())); N['s6_stays']=str(int(e40.stays.sum())); N['s6_open']=str(int(e40.open.sum())); N['s6_max']=f'{100*e40.share_stays.max():.1f}'; N['s6_mean']=f'{100*e40.share_stays.mean():.1f}'
+# E39: all queries of the Junyi graph (Section 7)
+j39=pd.read_json(R+'e39_junyi.json'); z_=j39[(j39.m==2)&(j39.k==3)]; N['j_n']=str(len(z_)); N['j_dis']=str(int(z_.disagree.sum())); N['j_disp']=pc(z_.disagree.mean()); N['j_leave']=str(int(z_.leave.sum())); N['j_leavep']=pc(z_.leave.mean()); z_=j39[(j39.m==2)&(j39.k==10)]; N['j_dis10p']=pc(z_.disagree.mean()); N['j_leave10p']=pc(z_.leave.mean())
+# recorded links by query shape (Section 6.3 compares them with the scores of a predictor)
+for t_ in tp:
+    q_=gr.cert_None.mean().xs(t_,level='tp'); N['sh_'+t_]=pc(q_.mean()); N['shs_'+t_]=pc(gr.strict.mean().xs(t_,level='tp').mean()); y=e33[(e33.mp=='split')&(e33.tp==t_)&(e33.ds!='nl27k')]; N['shd_'+t_]=pc(y.groupby('ds').all_cert.mean().mean())
+# E41: how many comparisons need the harmonic criterion because the listed answer has several undominated proofs (Section 6.2, Tables 4 and S1l)
+e41=pd.concat([pd.DataFrame(json.load(open(f))) for f in sorted(glob.glob(R+'e41_*.json'))],ignore_index=True); e41['p_unc']=e41.unc_many/e41.unc; e41['p_pair']=e41.pairs_many/e41.pairs; e41['p_upair']=e41.upairs_many/e41.upairs
+T=['| Graph | Query | Certified, range of five samples | Listed answers with several proofs | Uncertified answers with several proofs | Pairs with a rival | Pairs without a certificate | Of these with several proofs | Largest number of proofs |','|:--|:--|'+'--:|'*7]
+for d in order:
+    for t_ in tp:
+        x=e41[(e41.ds==d)&(e41.tp==t_)]
+        if not len(x): continue
+        x=x.iloc[0]; y=e1[(e1.ds==d)&(e1.tp==t_)].groupby('seed').cert_None.mean(); N[f'mp_{d}_{t_}']=pc(x.share); T.append(f"| {NAME[d].replace('*',chr(92)+'*')} | {t_} | {pc(y.min())} to {pc(y.max())}% | {pc(x.share)}% | {pc(x.p_unc)}% | {x.pairs:,} | {x.upairs:,} | {pc(x.p_upair)}% | {x.proofs} |")
+N['tabMP']='\n'.join(T); y=e41[e41.ds!='nl27k']; N['mp_all']=pc(y.share.mean()); N['mp_unc']=pc(y.p_unc.mean()); N['mp_upair']=pc(y.p_upair.mean()); N['mp_pool']=pc(y.upairs_many.sum()/y.upairs.sum())
+for t_ in tp: N['mp_'+t_]=pc(y[y.tp==t_].share.mean()); N['mpu_'+t_]=pc(y[y.tp==t_].p_upair.mean())
+# product against minimum by MRR: differences by query, intervals that resample queries within each graph and shape (Section 6.3, Table S8c)
+q38['dif']=q38.mrr_prod-q38.mrr_min; DB={}
+for i,x in q38.groupby(KY): v=x.dif.values; DB[i]=v[_b.integers(0,len(v),(4000,len(v)))].mean(1)
+lo_={i:np.quantile(v,.025) for i,v in DB.items()}; hi_={i:np.quantile(v,.975) for i,v in DB.items()}; N['dq_pos']=str(sum(v>0 for v in lo_.values())); N['dq_neg']=str(sum(v<0 for v in hi_.values())); N['dq_n']=str(len(DB))
+for m_,c_ in CE:
+    v=np.mean([DB[i] for i in DB if i[1:3]==(m_,c_)],0); z_=q38[(q38.model==m_)&(q38.cal==c_)].groupby(['ds','tp']).dif.mean().mean(); N[f'dq_{m_}_{c_}']=f"{z_:.3f} (95% CI {np.quantile(v,.025):.3f} to {np.quantile(v,.975):.3f})"
+T=['| Graph | Predictor | Degrees | 2p | 3p | 2i | pi |','|:--|:--|:--|'+'--:|'*4]
+for d_ in LN:
+    for m_,c_ in CE: T.append(f"| {LN[d_]} | {MN[m_]} | {CN[c_]} | "+' | '.join(f"{q38[(q38.ds==d_)&(q38.model==m_)&(q38.cal==c_)&(q38.tp==t_)].dif.mean():.3f} [{lo_[d_,m_,c_,t_]:.3f}, {hi_[d_,m_,c_,t_]:.3f}]" for t_ in tp)+' |')
+N['tabDQ']='\n'.join(T)
+# E42: shift and temperature of the logistic map, other seeds, published queries (Section 6.3, Fig. 3, Tables S8e to S8g)
+rd=lambda p: pd.concat([pd.read_json(f,lines=True) for f in sorted(glob.glob(R+p))],ignore_index=True)
+if glob.glob(R+'e42_sweep_*.jsonl'):
+    sw=rd('e42_sweep_*.jsonl'); sw=sw[sw.a.notna()].copy(); sw['cv']=sw.cvx_cert.map(np.mean); sw['al']=sw.all_cert.map(np.mean); SW=sw.groupby(['ds','model','tp','tau','delta']).agg(cv=('cv','mean'),al=('al','mean'),med=('score','median'),n=('cv','size')).reset_index()
+    T=['| Query | Predictor | τ | Shift | Median degree, FB15k-237 | Convex | Median degree, CoDEx-M | Convex |','|:--|:--|--:|--:|--:|--:|--:|--:|']; pr=lambda x: f'{x:.2g}' if x<.1 else f'{x:.2f}' if x<.995 else f'1 − {1-x:.1g}'
+    for (t_,m_,ta,de),x in SW.groupby(['tp','model','tau','delta']):
+        x=x.set_index('ds'); T.append(f"| {t_} | {MN[m_]} | {ta:g} | {de:g} | "+' | '.join(f"{pr(x.med[d_])} | {pc(x.cv[d_])}%" for d_ in LN)+' |')
+        N[f'sw_{t_}_{m_}_{ta:g}_{de:g}']=pc(x.cv.mean()); N[f'swm_{t_}_{m_}_{ta:g}_{de:g}']=pr(x.med.mean())
+    N['tabSW']='\n'.join(T)
+    lg=lambda v: np.log(v/(1-v)); gp=[]                                    # distance of the two predictors at equal median degree, by linear interpolation on the logit scale
+    for i,x in SW[SW.tau==1].groupby(['ds','tp']):
+        a_,b_=(x[x.model==m_].sort_values('med') for m_ in('complex','transe')); u=np.linspace(max(lg(a_.med.min()),lg(b_.med.min())),min(lg(a_.med.max()),lg(b_.med.max())),400); gp.append(np.abs(np.interp(u,lg(a_.med),a_.cv)-np.interp(u,lg(b_.med),b_.cv)).max())
+    N['sw_gap']=f'{100*max(gp):.0f}'; x=SW[SW.tau==1].groupby(['ds','tp','model']).cv.agg(lambda v:v.max()-v.min()); N['sw_mv_lo']=pc(x.min()); N['sw_mv_hi']=pc(x.max())
+if glob.glob(R+'e42_seed*.jsonl'):
+    se=rd('e42_seed*.jsonl'); se=se[se.a.notna()].copy()
+    for k_ in('all_cert','cvx_cert'): se[k_]=se[k_].map(np.mean)
+    se['none']=(se.all_cert==0).astype(float); se['two']=se.fronts.map(lambda x:np.mean(np.array(x)>1)); se['med_f']=se.fronts.map(np.median); S_=se.groupby(['tp','ds','seed'])[['all_cert','none','cvx_cert','two']].mean()
+    old=k38[(k38.model=='complex')&(k38.cal=='platt')]; x=se[se.seed==0].merge(old[['ds','tp','q','m_all_cert','m_cvx_cert']],on=['ds','tp','q']); assert len(x)==(se.seed==0).sum() and np.allclose(x.all_cert,x.m_all_cert) and np.allclose(x.cvx_cert,x.m_cvx_cert)          # seed 0 repeats e38.py
+    T=['| Query | Graph | Seed | MRR on test links | All scales | No certified answer | Convex generators | Listed answers with several proofs |','|:--|:--|--:|--:|--:|--:|--:|--:|']
+    for (t_,d_,s_),x in S_.iterrows(): mr=json.load(open(R+f"e36_train_{d_}{'_s'+str(s_) if s_ else ''}.json"))['test']['mrr']; T.append(f"| {t_} | {LN[d_]} | {s_} | {f3(mr)} | {pc(x.all_cert)}% | {pc(x.none)}% | {pc(x.cvx_cert)}% | {pc(x.two)}% |")
+    N['tabSE']='\n'.join(T); z_=S_.groupby(['tp','seed']).mean()
+    for t_ in('2i','2p'):
+        for k_ in('all_cert','cvx_cert'): v=z_.loc[t_][k_]; N[f'se_{t_}_{k_}_lo']=pc(v.min()); N[f'se_{t_}_{k_}_hi']=pc(v.max())
+        N[f'se_{t_}_two']=pc(z_.loc[t_].two.mean())
+    x=se.groupby(['tp','ds','seed']).all_cert.mean().unstack(); N['se_spread']=f'{100*(x.max(axis=1)-x.min(axis=1)).max():.0f}'
+    x=se[se.tp=='2p']; N['fr_med']=f'{np.median(np.concatenate(list(x.fronts))):.0f}'; N['fr_max']=str(int(max(map(max,x.fronts))))
+if glob.glob(R+'e42_bench_*.jsonl'):
+    be=rd('e42_bench_*.jsonl'); be['model']=be.model.fillna('complex') if 'model' in be else 'complex'; B2=be; be=be[(be.model=='complex')&be.cal.isin(['platt','qto'])]; N['be_drop']=str(int(be.a.isna().sum())); N['be_n']=str(len(be)); T=['| Degrees | Query | Queries | All scales [95%] | Ties against | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|'+'--:|'*10]
+    for c_ in('platt','qto'):
+        for t_ in tp:
+            z_=be[(be.cal==c_)&(be.tp==t_)]; x=z_[z_.a.notna()]
+            if not len(x): continue
+            m={k_:x[k_].map(np.mean) for k_ in('all_cert','all_strict','cvx_cert','named')}; a_,b_=(100*ci(m[k_]) for k_ in('all_cert','cvx_cert')); q=z_[z_.quality.notna()].quality; d=q.map(lambda v:v[0][0]-v[1][0]); dd=ci(d)
+            N[f'be_{c_}_{t_}']=pc(m['all_cert'].mean()); N[f'be_{c_}_{t_}_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N[f'bes_{c_}_{t_}']=pc(m['all_strict'].mean()); N[f'ben_{c_}_{t_}']=pc((m['all_cert']==0).mean()); N[f'bec_{c_}_{t_}']=pc(m['cvx_cert'].mean())
+            T.append(f"| {CN[c_]} | {t_} | {len(x)} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc(m['all_strict'].mean())}% | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(x.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {d.mean():.3f} [{dd[0]:.3f}, {dd[1]:.3f}] |")
+    N['tabBE']='\n'.join(T)
+    z_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_cert.map(np.mean).mean()) for t_ in tp]; w_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_strict.map(np.mean).mean()) for t_ in tp]; N['be_q_lo'],N['be_q_hi'],N['bes_q_lo'],N['bes_q_hi']=min(z_,key=float),max(z_,key=float),min(w_,key=float),max(w_,key=float); N['be_q_drop']=str(int(be[be.cal=='qto'].a.isna().sum()))
+    for t_ in tp: N['lpg_fb15k237_'+t_]=pc(k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp==t_)].m_all_cert.mean())
+    # the same published queries for the other predictor and for the softmax (Table S8g, second part)
+    T=['| Predictor | Degrees | Query | Queries | All scales [95%] | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|:--|'+'--:|'*9]; N['be_drop2']=str(int(B2[(B2.model=='transe')|(B2.cal=='softmax')].a.isna().sum()))
+    same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q))
+    for m_,c_ in(('transe','platt'),('complex','softmax'),('transe','softmax')):
+        for t_ in tp:
+            z_=B2[(B2.model==m_)&(B2.cal==c_)&(B2.tp==t_)]; x=z_[z_.a.notna()]
+            if not len(x): continue
+            assert len(z_)==100; m={k_:x[k_].map(np.mean) for k_ in('all_cert','cvx_cert','named')}; a_,b_=(100*ci(m[k_]) for k_ in('all_cert','cvx_cert')); q=z_[z_.quality.notna()].quality; d=q.map(lambda v:v[0][0]-v[1][0]); dd=ci(d); k_=f'{m_}_{c_}_{t_}'
+            N['b2_'+k_]=pc(m['all_cert'].mean()); N[f'b2_{k_}_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N[f'b2o_{k_}']=pc(k38[(k38.model==m_)&(k38.cal==c_)&(k38.ds=='fb15k237')&(k38.tp==t_)].m_all_cert.mean())
+            T.append(f"| {MN[m_]} | {CN[c_]} | {t_} | {len(x)} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(x.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {d.mean():.3f} [{dd[0]:.3f}, {dd[1]:.3f}] |")
+    N['tabB2']='\n'.join(T)
+    # shares for intersections by whether both links have the same relation, for every predictor and map in which all links have a predicted degree
+    T=['| Predictor | Degrees | Own queries, same relation | Own queries, two relations | Published, same relation | Published, two relations |','|:--|:--|'+'--:|'*4]; VS=[]; VT=[]
+    for m_,c_ in P3:
+        o_=k38[(k38.model==m_)&(k38.cal==c_)&(k38.tp=='2i')]; p_=B2[(B2.model==m_)&(B2.cal==c_)&(B2.tp=='2i')&B2.a.notna()]; e_=o_.q.map(same); r_=[o_.m_all_cert[e_].mean(),o_.m_all_cert[~e_].mean()]
+        if len(p_): e_=p_.q.map(same); v_=p_.all_cert.map(np.mean); r_+=[v_[e_].mean(),v_[~e_].mean()]
+        VS+=r_[0::2]; VT+=r_[1::2]; T.append(f'| {MN[m_]} | {CN[c_]} | '+' | '.join(pc(v)+'%' for v in r_)+' | n/a | n/a'*(len(r_)==2)+' |')
+    N['tabSR']='\n'.join(T); N['sr_same_lo'],N['sr_same_hi'],N['sr_two_lo'],N['sr_two_hi']=pc(min(VS)),pc(max(VS)),pc(min(VT)),pc(max(VT))
+    x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.tp=='2i')]; e_=x.q.map(same); N['sr_own_share']=pc(e_.mean())
+    # intersections with the same relation in both links: our queries for FB15k-237 against the published ones, calibrated degrees
+    same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q)); x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp=='2i')]; y=be[(be.cal=='platt')&(be.tp=='2i')&be.a.notna()]
+    for n_,q_,v_ in(('own',x.q,x.m_all_cert),('pub',y.q,y.all_cert.map(np.mean))): e_=q_.map(same); N['rr_'+n_]=pc(e_.mean()); N[f'rr_{n_}_same']=pc(v_[e_].mean()); N[f'rr_{n_}_two']=pc(v_[~e_].mean())
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)

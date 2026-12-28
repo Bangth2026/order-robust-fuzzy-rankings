@@ -59,7 +59,7 @@ class Sampler:
             except Big: c['big']+=1; continue
             if len(A)<lo: c['few']+=1; continue
             if len(A)>hi: c['many']+=1; continue
-            ts,V,off=pack(A); c0=cost(s.G.u0,V,off); rows=np.flatnonzero((c0[None]<c0[:,None]-1e-9).sum(1)<k)
+            ts,V,off=pack(A); c0=cost(s.G.u0,V,off); rows=np.flatnonzero((c0[None]<c0[:,None]-tol(s.n)).sum(1)<k)
             if ties and len(rows)>ties: c['ties']+=1; continue
             c['kept']+=1; yield q,A,ts,V,off,c0,rows
 def pos(G,q):      # proofs as (level of relation 1, level of relation 2) for two links with two different relations

@@ -1,4 +1,4 @@
-"""Exhaustive check of the set F for six relations used twice each (Theorem 6(b))."""
+"""Exhaustive check of the set F for six relations used twice each (Theorem 5(b))."""
 import json,itertools,sys
 d=json.load(open(sys.argv[1])); fam=[tuple(v) for v in d['proofs']]; F=[tuple(v) for v in d['F']]; k=len(fam[0]); F=set(F); V=list(itertools.product((-1,0,1),repeat=k))
 print(sorted(fam),[sum(c) for c in zip(*fam)],len(F),len(V)); assert (0,)*k in F and not any(v in F for v in fam)

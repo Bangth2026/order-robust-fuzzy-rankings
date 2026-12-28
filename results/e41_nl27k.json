@@ -1,0 +1,62 @@
+[
+ {
+  "tp": "2i",
+  "queries": 500,
+  "top": 6444,
+  "share": 0.0,
+  "many": 0,
+  "unc": 1001,
+  "unc_many": 0,
+  "pairs": 991199,
+  "pairs_many": 0,
+  "upairs": 40608,
+  "upairs_many": 0,
+  "proofs": 1,
+  "ds": "nl27k"
+ },
+ {
+  "tp": "2p",
+  "queries": 500,
+  "top": 8252,
+  "share": 0.028764950347303288,
+  "many": 158,
+  "unc": 478,
+  "unc_many": 86,
+  "pairs": 2092581,
+  "pairs_many": 24481,
+  "upairs": 25991,
+  "upairs_many": 3061,
+  "proofs": 4,
+  "ds": "nl27k"
+ },
+ {
+  "tp": "3p",
+  "queries": 500,
+  "top": 8416,
+  "share": 0.07604975816830656,
+  "many": 424,
+  "unc": 830,
+  "unc_many": 198,
+  "pairs": 2560190,
+  "pairs_many": 64327,
+  "upairs": 41070,
+  "upairs_many": 7372,
+  "proofs": 5,
+  "ds": "nl27k"
+ },
+ {
+  "tp": "pi",
+  "queries": 500,
+  "top": 6732,
+  "share": 0.026874758574758576,
+  "many": 139,
+  "unc": 905,
+  "unc_many": 77,
+  "pairs": 1098079,
+  "pairs_many": 16451,
+  "upairs": 32188,
+  "upairs_many": 2353,
+  "proofs": 3,
+  "ds": "nl27k"
+ }
+]

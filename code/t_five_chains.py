@@ -34,3 +34,4 @@ for n in ns:
         if r:
             print(f,'levels',r[0],'Q',r[1]); [print(*z) for z in r[2]]; sys.exit()
         if time.time()-t0>lim: print('time');sys.exit()
+print('NONE FOUND in',len(F),'families on chains with',ns,'elements')
