@@ -1,4 +1,4 @@
-import json,glob,math,numpy as np,pandas as pd
+import json,glob,math,re,numpy as np,pandas as pd
 import os; R=os.environ.get('RES','../results/')
 class Once(dict):                       # a key may be set only once to one value
     def __setitem__(s,k,v):
@@ -281,6 +281,10 @@ if glob.glob(R+'e42_sweep_*.jsonl'):
         x=x.set_index('ds'); T.append(f"| {t_} | {MN[m_]} | {ta:g} | {de:g} | "+' | '.join(f"{pr(x.med[d_])} | {pc(x.cv[d_])}%" for d_ in LN)+' |')
         N[f'sw_{t_}_{m_}_{ta:g}_{de:g}']=pc(x.cv.mean()); N[f'swm_{t_}_{m_}_{ta:g}_{de:g}']=pr(x.med.mean())
     N['tabSW']='\n'.join(T)
+    lg=lambda v: np.log(v/(1-v)); gp=[]                                    # distance of the two predictors at equal median degree, by linear interpolation on the logit scale
+    for i,x in SW[SW.tau==1].groupby(['ds','tp']):
+        a_,b_=(x[x.model==m_].sort_values('med') for m_ in('complex','transe')); u=np.linspace(max(lg(a_.med.min()),lg(b_.med.min())),min(lg(a_.med.max()),lg(b_.med.max())),400); gp.append(np.abs(np.interp(u,lg(a_.med),a_.cv)-np.interp(u,lg(b_.med),b_.cv)).max())
+    N['sw_gap']=f'{100*max(gp):.0f}'; x=SW[SW.tau==1].groupby(['ds','tp','model']).cv.agg(lambda v:v.max()-v.min()); N['sw_mv_lo']=pc(x.min()); N['sw_mv_hi']=pc(x.max())
 if glob.glob(R+'e42_seed*.jsonl'):
     se=rd('e42_seed*.jsonl'); se=se[se.a.notna()].copy()
     for k_ in('all_cert','cvx_cert'): se[k_]=se[k_].map(np.mean)
@@ -293,7 +297,7 @@ if glob.glob(R+'e42_seed*.jsonl'):
         for k_ in('all_cert','cvx_cert'): v=z_.loc[t_][k_]; N[f'se_{t_}_{k_}_lo']=pc(v.min()); N[f'se_{t_}_{k_}_hi']=pc(v.max())
         N[f'se_{t_}_two']=pc(z_.loc[t_].two.mean())
     x=se.groupby(['tp','ds','seed']).all_cert.mean().unstack(); N['se_spread']=f'{100*(x.max(axis=1)-x.min(axis=1)).max():.0f}'
-    x=se[se.tp=='2p']; N['fr_med']=f'{np.median(np.concatenate(x.fronts)):.0f}'; N['fr_max']=str(int(max(map(max,x.fronts))))
+    x=se[se.tp=='2p']; N['fr_med']=f'{np.median(np.concatenate(list(x.fronts))):.0f}'; N['fr_max']=str(int(max(map(max,x.fronts))))
 if glob.glob(R+'e42_bench_*.jsonl'):
     be=rd('e42_bench_*.jsonl'); N['be_drop']=str(int(be.a.isna().sum())); N['be_n']=str(len(be)); T=['| Degrees | Query | Queries | All scales [95%] | Ties against | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|'+'--:|'*10]
     for c_ in('platt','qto'):
@@ -304,5 +308,10 @@ if glob.glob(R+'e42_bench_*.jsonl'):
             N[f'be_{c_}_{t_}']=pc(m['all_cert'].mean()); N[f'be_{c_}_{t_}_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N[f'bes_{c_}_{t_}']=pc(m['all_strict'].mean()); N[f'ben_{c_}_{t_}']=pc((m['all_cert']==0).mean()); N[f'bec_{c_}_{t_}']=pc(m['cvx_cert'].mean())
             T.append(f"| {CN[c_]} | {t_} | {len(x)} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc(m['all_strict'].mean())}% | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(x.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {d.mean():.3f} [{dd[0]:.3f}, {dd[1]:.3f}] |")
     N['tabBE']='\n'.join(T)
+    z_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_cert.map(np.mean).mean()) for t_ in tp]; w_=[pc(be[(be.cal=='qto')&(be.tp==t_)&be.a.notna()].all_strict.map(np.mean).mean()) for t_ in tp]; N['be_q_lo'],N['be_q_hi'],N['bes_q_lo'],N['bes_q_hi']=min(z_,key=float),max(z_,key=float),min(w_,key=float),max(w_,key=float); N['be_q_drop']=str(int(be[be.cal=='qto'].a.isna().sum()))
+    for t_ in tp: N['lpg_fb15k237_'+t_]=pc(k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp==t_)].m_all_cert.mean())
+    # intersections with the same relation in both links: our queries for FB15k-237 against the published ones, calibrated degrees
+    same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q)); x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp=='2i')]; y=be[(be.cal=='platt')&(be.tp=='2i')&be.a.notna()]
+    for n_,q_,v_ in(('own',x.q,x.m_all_cert),('pub',y.q,y.all_cert.map(np.mean))): e_=q_.map(same); N['rr_'+n_]=pc(e_.mean()); N[f'rr_{n_}_same']=pc(v_[e_].mean()); N[f'rr_{n_}_two']=pc(v_[~e_].mean())
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)
