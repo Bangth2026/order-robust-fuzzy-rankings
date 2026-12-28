@@ -340,5 +340,35 @@ if glob.glob(R+'e42_bench_*.jsonl'):
     # intersections with the same relation in both links: our queries for FB15k-237 against the published ones, calibrated degrees
     same=lambda q: (lambda v:v[1]==v[3])(re.findall(r'\d+',q)); x=k38[(k38.model=='complex')&(k38.cal=='platt')&(k38.ds=='fb15k237')&(k38.tp=='2i')]; y=be[(be.cal=='platt')&(be.tp=='2i')&be.a.notna()]
     for n_,q_,v_ in(('own',x.q,x.m_all_cert),('pub',y.q,y.all_cert.map(np.mean))): e_=q_.map(same); N['rr_'+n_]=pc(e_.mean()); N[f'rr_{n_}_same']=pc(v_[e_].mean()); N[f'rr_{n_}_two']=pc(v_[~e_].mean())
+# E43: the published queries for NELL995 (Tables S8h and S8i); E44: further samples for one row of Table 4; share of the draws that are kept (Table 4)
+if glob.glob(R+'e43_nell995_*.jsonl'):
+    B3=rd('e43_nell995_*.jsonl'); N['ne_drop']=str(int(B3.a.isna().sum())); N['ne_n']=str(len(B3)); tr_={m_:json.load(open(R+f'e36_train_nell995{x_}.json'))['test'] for m_,x_ in(('complex',''),('transe','_transe')) if os.path.exists(R+f'e36_train_nell995{x_}.json')}
+    for m_ in tr_: N['ne_mrr_'+m_]=f3(tr_[m_]['mrr']); N['ne_h10_'+m_]=f3(tr_[m_]['hits10'])
+    T=['| Predictor | Degrees | Query | Queries | All scales [95%] | Ties against | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | Difference [95%] |','|:--|:--|:--|'+'--:|'*10]; V2=[]; SN=[]; TN=[]
+    for m_,c_ in(('complex','platt'),('transe','platt'),('complex','softmax'),('transe','softmax')):
+        for t_ in tp:
+            z_=B3[(B3.model==m_)&(B3.cal==c_)&(B3.tp==t_)]; x=z_[z_.a.notna()]
+            if not len(x): continue
+            assert len(z_)==100; m={k_:x[k_].map(np.mean) for k_ in('all_cert','all_strict','cvx_cert','named')}; a_,b_=(100*ci(m[k_]) for k_ in('all_cert','cvx_cert')); q=z_[z_.quality.notna()].quality; d=q.map(lambda v:v[0][0]-v[1][0]); dd=ci(d); k_=f'{m_}_{c_}_{t_}'
+            N['ne_'+k_]=pc(m['all_cert'].mean()); N[f'ne_{k_}_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N['nes_'+k_]=pc(m['all_strict'].mean()); N['nen_'+k_]=pc((m['all_cert']==0).mean()); N['nec_'+k_]=pc(m['cvx_cert'].mean()); N['neq_'+k_]=f'{d.mean():.3f} [{dd[0]:.3f}, {dd[1]:.3f}]'
+            T.append(f"| {MN[m_]} | {CN[c_]} | {t_} | {len(x)} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc(m['all_strict'].mean())}% | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(x.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {N['neq_'+k_]} |")
+            if t_=='2i':
+                e_=x.q.map(same); N['ner_'+k_+'_same']=pc(m['all_cert'][e_].mean()); N['ner_'+k_+'_two']=pc(m['all_cert'][~e_].mean()); N['ner_share']=pc(z_.q.map(same).mean())
+    N['tabNE']='\n'.join(T)
+    x=N['tabSR'].split('\n'); x[0]+=' NELL995, same relation | NELL995, two relations |'; x[1]+='--:|--:|'
+    for i,(m_,c_) in enumerate(P3): k_=f'ner_{m_}_{c_}_2i'; x[i+2]+=(f" {N[k_+'_same']}% | {N[k_+'_two']}% |" if k_+'_same' in N else ' n/a | n/a |')
+    N['tabSR2']='\n'.join(x)
+e44=json.load(open(R+'e44_ppi5k_2p.json')); v_=np.array([x['cert'] for x in e44]); assert all(x['queries']==100 for x in e44); N['e44_n']=str(len(v_)); N['e44_mean']=pc(v_.mean()); N['e44_sd']=f'{100*v_.std(ddof=1):.0f}'; N['e44_lo']=pc(v_.min()); N['e44_hi']=pc(v_.max())
+x=e1[(e1.ds=='ppi5k')&(e1.tp=='2p')]; v_=x.sort_values('seed',kind='stable').cert_None.values.reshape(5,-1); r_=np.random.default_rng(44); w_=np.array([np.ptp(r_.permutation(v_.ravel()).reshape(5,-1).mean(1)) for _ in range(10000)]); N['e44_p']=f'{np.mean(w_>=np.ptp(v_.mean(1))-1e-12):.3f}'
+kp=(rj.got/rj.tries).drop('nl27k'); kp=kp[kp.index.isin(gr.groups)]; pk=lambda v: f'{100*v:.0f}%' if v>=.1 else f'{100*v:.2g}%'
+for (d_,t_),v in kp.items(): N[f'kp_{d_}_{t_}']=pk(v)
+w_=kp>.1; N['kp_few']=str(int((~w_).sum())); N['kp_many']=str(int(w_.sum())); N['kp_min']=pc(kp[w_].min()); N['kp_low']=f'{100*kp[~w_].max():.0f}'
+for c_,l_ in(('cert_None','o'),('strict','os'),('cvx','c'),('cvx_strict','cs')): N['kp_'+l_]=pc(gr[c_].mean()[w_].mean())
+# numbers of Section 6.2 on the four graphs of the averages
+i4=o33[o33.ds!='nl27k']; q_=lambda c: f'{int(round((i4[c]*i4.top).sum())):,}'
+N['f4_ans']=f'{int(i4.top.sum()):,}'; N['f4_cert']=q_('all_cert'); N['f4_fall']=q_('all_f'); N['f4_rand']=q_('all_random'); N['f4_rs']=pc((i4.all_random*i4.top).sum()/(i4.all_f*i4.top).sum()); N['f4_open']=q_('cvx_?')
+# chains of two predicted links: uncertified answers for which no scale was found, and their number of proofs (three training runs of ComplEx)
+x=k38[(k38.tp=='2p')&k38.a.notna()]; a_,f_=(np.concatenate(x[k_].tolist())>0 for k_ in('all_cert','all_fall')); N['th_miss']=pc((~a_&~f_).sum()/(~a_).sum()); N['th_n']=f'{(~a_).sum():,}'
+x=se[se.tp=='2p']; a_,f_=(np.concatenate(x_.tolist())>0 for x_ in(rd('e42_seed*_2p.jsonl').pipe(lambda y:y[y.a.notna()]).all_cert,rd('e42_seed*_2p.jsonl').pipe(lambda y:y[y.a.notna()]).all_fall)); u_=~a_&~f_; w_=np.concatenate(x.fronts.tolist())>1; N['th_u']=str(int(u_.sum())); N['th_f']=f'{int((~a_).sum()):,}'; N['th_u2']=str(int((u_&w_).sum()))
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)
