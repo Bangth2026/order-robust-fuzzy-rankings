@@ -47,4 +47,5 @@ def run(off,L,n,first):
                 if free==1: val[abs(last)]=1 if last>0 else -1; q.append(last)
         if not bad: return t
     return -1
-r=run(off,L,n,len(C)); print('proof steps',len(P),'last clause empty',P[-1]==[],'all steps follow by unit propagation' if r<0 else f'FAILED at {r-len(C)}')
+r=run(off,L,n,len(C)); assert P[-1]==[],'the last clause is not empty'
+print('proof steps',len(P),'last clause empty',P[-1]==[],'all steps follow by unit propagation' if r<0 else f'FAILED at {r-len(C)}')
