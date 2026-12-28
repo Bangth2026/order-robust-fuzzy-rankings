@@ -1,6 +1,6 @@
-"""Proposition 2: one scale under which all answers that are not certified win at once.
+"""Proposition 1: one scale under which all answers that are not certified win at once.
 (a) the scale of the proof is built for all answers a on small sets of levels and checked against every undominated proof; (b) the two examples, by linear programme;
-the example for convex generators after Proposition 2: each rival can win, both together cannot."""
+the example for convex generators after Proposition 1: each rival can win, both together cannot."""
 import itertools,random
 from fractions import Fraction as Fr
 from scipy.optimize import linprog

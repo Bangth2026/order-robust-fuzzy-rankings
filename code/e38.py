@@ -218,7 +218,7 @@ def beaten(X,O,n,C,W,ix,cvx):
 def scales_for(l,V,F,esc,open_,rng,most=300):            # scales that may put many rivals above the open answers: from their own proofs and from those of their rivals
     I=np.unique(np.concatenate([np.flatnonzero(esc[l,g]) for g in open_])); I=I if len(I)<=most else rng.choice(I,most,False); m=V.shape[1]; Q=np.vstack([F[g][:20] for g in open_])
     if len(Q)>most: Q=Q[rng.choice(len(Q),most,False)]
-    if l=='all':                                         # critical scales (Theorem 4), and steps of height 2, 1, 3 at the degrees of a proof (Proposition 2)
+    if l=='all':                                         # critical scales (Theorem 4), and steps of height 2, 1, 3 at the degrees of a proof (Proposition 1)
         h=1/np.arange(1,m+1); w=h-np.append(h[1:],0); A=-np.maximum(V[I],1e-300); H=np.array([2.,1,3])[:m]
         return np.vstack([A,Q]),np.vstack([np.tile(w,(len(A),1)),np.tile(H,(len(Q),1))])
     x=np.unique(np.r_[0.,-np.expm1(-np.vstack([V[I],Q])).ravel()]); x=x if len(x)<=most else np.append(rng.choice(x,most-1,False),0.); C=np.zeros((2*len(x)+most,3)); W=np.zeros_like(C)
@@ -297,7 +297,7 @@ def label(P,q,tp,k=10,drawn=True,full=False):
     if len(rows)>60: return rec
     rec.update(a=rows.tolist(),margin=((srt[k]-s0[rows])/max(srt[k],1e-12)).tolist(),true=[int(a in every) for a in rows],min=stays(np.log(np.maximum(Q.s1,1e-300)),rows,k).astype(int).tolist())
     V,O,R=Q.survivors(rows,k); rec['proofs']=len(V); own,O=np.unique(O,return_inverse=True); n=len(own); ix=np.searchsorted(own,rows); rec['cand']=n
-    F=[Q.proofs(a) for a in rows]; KV=keys(V[:,:-1],V[:,-1],True); esc_={}
+    F=[Q.proofs(a) for a in rows]; rec['fronts']=[len(f) for f in F]; KV=keys(V[:,:-1],V[:,-1],True); esc_={}
     for cvx,l in((False,'all'),(True,'cvx')):
         ce=[];st=[]
         for g,a in enumerate(rows):

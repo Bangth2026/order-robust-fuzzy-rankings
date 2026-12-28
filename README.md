@@ -26,9 +26,11 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | Paper | Script | Results |
 |:--|:--|:--|
 | Tables 4 and 5, Fig. 2, Tables S1a, S1e and S1f | e1c.py, e1cq.py | e1c_*.jsonl, e1c_rej_*.json, e1cq_*.jsonl (query identifiers) |
-| complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6, S1h and S1i | e33.py | e33_*, e35_* |
+| complete labels (falls, stays) in Table 4; degrees of other graphs or dealt at random, Tables 6, S1h, S1i and S1k | e33.py | e33_*, e35_* |
 | equal degrees separated, Tables 6 and S1j | e33.py graph seed split | e33_*_split.jsonl |
-| scores of two link predictors, Section 6.3, Tables 7 and S8a to S8c | lp_train.py (ComplEx), lp_train_transe.py (TransE), e38.py; e40.py for step 6 on 2i | e36_train_*, e38_*, e40_* |
+| answers with several undominated proofs, Tables 4 and S1l | e41.py | e41_* |
+| scores of two link predictors, Section 6.3, Tables 7 and S8a to S8d | lp_train.py (ComplEx), lp_train_transe.py (TransE), e38.py; e40.py for step 6 on 2i | e36_train_*, e38_*, e40_* |
+| shift and temperature of the logistic map (Fig. 3, Table S8e), other training seeds (Table S8f), published test queries for FB15k-237 (Table S8g) | e42.py sweep, seeds, bench; lp_train.py with a seed as last argument | e42_*, e36_train_*_s1, _s2 |
 | checks of these labels | e36.py is an independent program that bounds every last link and drops no proof, e38_check.py compares both; t_predictor.py compares with an exhaustive search on small graphs | e36_*.jsonl |
 | certificate and score margin on all queries of the Junyi graph, Section 7 | e39.py | e39_junyi.json |
 | description of the graphs, Table 3 | e34.py | e34_graphs.json |
@@ -46,7 +48,9 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 
 `sampler.py` is the sampling procedure of Supplement S1; e28 to e32 use it and are limited by draws, not by time. Files with `rej` in the name count the rejected draws by reason. `prep_onet.py` turns the names in O*NET20K into numbers.
 
-Version 1.6.0 adds a second link predictor, two more maps from scores to degrees, the named and drawn t-norms and the quality of the rankings on the queries of Section 6.3 (e38.py), and the count over all Junyi queries (e39.py). Propositions 2 and 3 of earlier versions of the paper are now Propositions 1 and 2; Proposition 1 has been dropped. Version 1.5.0 was not released on its own.
+Version 1.7.0 adds the count of proofs per answer (e41.py), the family of logistic maps, two more training runs of ComplEx and the published test queries (e42.py), and paired bootstrap intervals for the MRR (nums.py). The theorems have new numbers: Theorem 5 of version 1.6.0 is now Theorem S1 of the supplement, Theorems 6 and 7 are Theorems 5 and 6, Theorem S1 is Theorem S2, Proposition 1 is Proposition S1 and Proposition 2 is Proposition 1. The notes on older versions below keep the numbers of their time. Versions 1.5.0 and 1.6.0 were not released on their own.
+
+Version 1.6.0 adds a second link predictor, two more maps from scores to degrees, the named and drawn t-norms and the quality of the rankings on the queries of Section 6.3 (e38.py), and the count over all Junyi queries (e39.py). Propositions 2 and 3 of earlier versions of the paper are now Propositions 1 and 2; Proposition 1 has been dropped.
 
 Version 1.5.0 adds Section 6.3 (scores of a link predictor: lp_train.py, e36.py, t_predictor.py), the separation of equal degrees (e33.py with `split`), other spreads of the drawn exponents (e29.py) and, in verify.py, the search that finds no example on chains with fewer than 13 elements.
 
@@ -66,20 +70,20 @@ The scripts e2.py, e4prep.py, e5.py, e7feat.py, e11.py and fit.py come from work
 
 | Script | Checks |
 |:--|:--|
-| t_lists.py | Proposition 2: the scale of the proof on all small cases, the two examples, and the example for convex generators |
-| t_convex.py | Theorem 7: random comparison with the linear programme, the counterexamples and the example |
+| t_lists.py | Proposition 1: the scale of the proof on all small cases, the two examples, and the example for convex generators |
+| t_convex.py | Theorem 6: random comparison with the linear programme, the counterexamples and the example |
 | t_harmonic.py | Theorem 4: tight families and random search for patterns up to five links |
 | t_notest.py | Theorem 2: the numerical example, exponents from e^-9 to e^6 |
-| t_minimal_families.py 4 4 | Theorem 6(a): the two minimal families for four links |
+| t_minimal_families.py 4 4 | Theorem 5(a): the two minimal families for four links |
 | t_patterns.py 3,2 11 | minimal families of a pattern, and search for a t-norm on a chain |
 | t_twos.py, t_five.py | minimal families for four relations used twice (proofs/families_four_relations_twice.txt) and five links (proofs/families_five_links.txt) |
 | t_cycles.py | which of these families have a cycle (Supplement S4) |
-| t_criterion.py 5 proofs/families_five_links.txt | Theorem 5 applied to lists of families: 24 of 80 |
+| t_criterion.py 5 proofs/families_five_links.txt | Theorem S1 applied to lists of families: 24 of 80 |
 | t_complete.py 5 proofs/families_five_links.txt | the lists of minimal families are complete, exact integer check; with a prefix it writes the clauses and a refutation, checked by t_check_rup.py prefix (proofs/complete_*, results/complete.txt) |
-| t_one.py proofs/families_five_links.txt | Theorem S1 (Supplement S3): the degree 1; the example there and the count 13 of 80 (results/one_example.txt, results/five_top1.txt) |
+| t_one.py proofs/families_five_links.txt | Theorem S2 (Supplement S3): the degree 1; the example there and the count 13 of 80 (results/one_example.txt, results/five_top1.txt) |
 | t_five_chains.py 5 3,4,5,6,7,8,9,10,11,12 | the 80 families on chains with 3 to 12 elements: none is violated (about half a minute; logs for 9 to 12 in proofs/chain_search) |
 | t_certificate.py 5 cert5, t_check_rup.py cert5 5 | certificate for Supplement S5 (proofs) and its checker, which uses no solver |
 | t_swap_cegis.py 5 400 | five relations twice: no swap-free set exists (complete search, about 20 s) |
 | t_swap.py 6 5, t_swap_check.py proofs/six_relations_set_F.json | six relations twice: search, and exhaustive check of the set |
-| t_counterexample.py | Theorem 6(b): axioms of the 13-element t-norm and the violated ranking |
-| t_chain_sat.py 5 3 3 13 | SAT search for t-norms on finite chains (links, proofs, levels, chain length); finds the example of Theorem 6(b). t_chain_sat3.py tests one family with seven or eight links |
+| t_counterexample.py | Theorem 5(b): axioms of the 13-element t-norm and the violated ranking |
+| t_chain_sat.py 5 3 3 13 | SAT search for t-norms on finite chains (links, proofs, levels, chain length); finds the example of Theorem 5(b). t_chain_sat3.py tests one family with seven or eight links |

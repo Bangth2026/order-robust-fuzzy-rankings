@@ -1,4 +1,4 @@
-"""Theorem 6: the lists of minimal families are complete.
+"""Theorem 5: the lists of minimal families are complete.
 Claim: a set S of products implies Q only if S contains a listed family up to raising degrees. Every S without a listed family
 must be beaten by Q under some scale. The solver proposes S; a scale with integer increments, checked in integers, beats S;
 then every subset of what that scale beats is excluded. UNSAT means that the list is complete.

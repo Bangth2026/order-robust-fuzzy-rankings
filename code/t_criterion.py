@@ -1,4 +1,4 @@
-"""Theorem 6: decide by the swap criterion whether some t-norm ranks Q above all proofs of a family.
+"""Theorem S1: decide by the swap criterion whether some t-norm ranks Q above all proofs of a family.
 usage: t_criterion.py pattern file_with_families   (labels: position in the sorted degrees of Q within each relation)"""
 import itertools,sys
 from pysat.solvers import Cadical153

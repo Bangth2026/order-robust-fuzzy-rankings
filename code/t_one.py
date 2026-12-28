@@ -1,4 +1,4 @@
-"""Degree 1 (Proposition after Theorem 5). Five links, largest degree of Q equal to 1. Products are padded with 1 to L links;
+"""Degree 1 (Theorem S2, Supplement S3). Five links, largest degree of Q equal to 1. Products are padded with 1 to L links;
 an exchange-consistent set must exist for every L. Reports how many of the 80 minimal families still have such a set."""
 import sys,time
 from t_criterion import solver,shapes

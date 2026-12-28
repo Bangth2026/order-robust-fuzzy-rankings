@@ -1,0 +1,32 @@
+[
+ {
+  "tp": "2p",
+  "queries": 500,
+  "top": 5037,
+  "share": 0.10676363636363637,
+  "many": 539,
+  "unc": 2291,
+  "unc_many": 132,
+  "pairs": 131908,
+  "pairs_many": 14108,
+  "upairs": 44592,
+  "upairs_many": 3641,
+  "proofs": 3,
+  "ds": "junyi"
+ },
+ {
+  "tp": "3p",
+  "queries": 500,
+  "top": 5032,
+  "share": 0.4114909090909091,
+  "many": 2071,
+  "unc": 3981,
+  "unc_many": 1547,
+  "pairs": 435815,
+  "pairs_many": 177969,
+  "upairs": 105811,
+  "upairs_many": 37370,
+  "proofs": 5,
+  "ds": "junyi"
+ }
+]

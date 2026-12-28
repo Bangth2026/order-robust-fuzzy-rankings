@@ -1,4 +1,4 @@
-"""k relations used twice each: complete search for a swap-free set F (Theorem 5) whose complement N has 0 in its mixture region, i.e. no
+"""k relations used twice each: complete search for a swap-free set F (Theorem S1) whose complement N has 0 in its mixture region, i.e. no
 scale u>=0 gives u.v>0 for all v in N. Alternates a SAT solver (F) and a linear programme (u). usage: t_swap_cegis.py k seconds [seed]"""
 import itertools,sys,time,random,pickle,numpy as np
 from pysat.solvers import Cadical153

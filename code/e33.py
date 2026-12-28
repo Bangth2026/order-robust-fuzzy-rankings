@@ -1,5 +1,5 @@
 """E33 (Tables 4 and 6). Labels of top-10 answers for the queries of e1c.py, whose identifiers are in e1cq_*.jsonl, for all scales and for convex generators.
-certified: fewer than k rivals are not certified one at a time (Theorems 4 and 7).
+certified: fewer than k rivals are not certified one at a time (Theorems 4 and 6).
 falls: some scale of the family puts k or more answers strictly above the answer. Search in three steps:
   1 random scales; 2 for all scales the critical scales of the rival proofs (Theorem 4), for convex generators all kinks max(t-d,0) and random sums of them;
   3 a mixed integer programme that looks for one scale under which k rivals win at the same time.
