@@ -370,5 +370,37 @@ N['f4_ans']=f'{int(i4.top.sum()):,}'; N['f4_cert']=q_('all_cert'); N['f4_fall']=
 # chains of two predicted links: uncertified answers for which no scale was found, and their number of proofs (three training runs of ComplEx)
 x=k38[(k38.tp=='2p')&k38.a.notna()]; a_,f_=(np.concatenate(x[k_].tolist())>0 for k_ in('all_cert','all_fall')); N['th_miss']=pc((~a_&~f_).sum()/(~a_).sum()); N['th_n']=f'{(~a_).sum():,}'
 x=se[se.tp=='2p']; a_,f_=(np.concatenate(x_.tolist())>0 for x_ in(rd('e42_seed*_2p.jsonl').pipe(lambda y:y[y.a.notna()]).all_cert,rd('e42_seed*_2p.jsonl').pipe(lambda y:y[y.a.notna()]).all_fall)); u_=~a_&~f_; w_=np.concatenate(x.fronts.tolist())>1; N['th_u']=str(int(u_.sum())); N['th_f']=f'{int((~a_).sum()):,}'; N['th_u2']=str(int((u_&w_).sum()))
+# E45: the certificate against random scales (Section 6.2, Table S1n)
+e45=pd.concat([pd.read_json(f,lines=True) for f in sorted(glob.glob(R+'e45_[!l]*.jsonl'))],ignore_index=True); assert len(e45)==len(z4) and e45.top.sum()==i4.top.sum() and f'{e45.cert.sum():,}'==N['f4_cert']
+if glob.glob(R+'e45_lp_*.jsonl'):
+    l45=rd('e45_lp_*.jsonl'); l45['ds']=l45.ds.map(lambda d:'predicted'); e45=pd.concat([e45,l45.assign(ds='predicted links, '+l45.tp)],ignore_index=True)
+SS=(10,50,200,1000); T=['| Links | Listed answers | Certified | '+' | '.join(f'Wrong, {s:,} scales' for s in SS)+' |','|:--|'+'--:|'*6]; rows_=[(NAME.get(d,d),e45[e45.ds==d]) for d in ('junyi','onet20k','cn15k','ppi5k')]+[('Four graphs',e45[e45.ds.isin(DS)])]+[(d[0].upper()+d[1:],e45[e45.ds==d]) for d in sorted(set(e45.ds)-set(DS))]
+for l_,x in rows_:
+    a_=np.array(x.surv.tolist()).sum(0); c_=x.cert.sum(); T.append(f"| {l_} | {x.top.sum():,} | {c_:,} | "+' | '.join(f'{v-c_:,} ({100*(v-c_)/v:.1f}%)' for v in a_)+' |')
+    for s_,v in zip(SS,a_): k_='rs_'+l_.replace(', ','_').replace(' ','_')+f'_{s_}'; N[k_]=f'{v-c_:,}'; N[k_+'_p']=f'{100*(v-c_)/v:.1f}'; N[k_+'_a']=f'{100*(v-c_)/x.top.sum():.1f}'; N[k_+'_s']=f'{v:,}'
+N['tabRS']='\n'.join(T); x=e45[e45.ds.isin(DS)]; N['rs_tc']=f'{1000*x.t_cert.mean():.2f}'; N['rs_t200']=f'{1000*x.t_200.mean():.0f}'; N['rs_ratio']=f'{x.t_200.sum()/x.t_cert.sum():.0f}'
+# the averages of Table 4 without one graph, and with equal weight for each graph (Table S1o)
+T=['| Mean over | All scales | All scales, ties against | Convex | Convex, ties against |','|:--|'+'--:|'*4]; m_=gr[['cert_None','strict','cvx','cvx_strict']].mean(); g_=m_.index.get_level_values(0)
+for l_,v in [('14 combinations, as in the paper',m_.mean())]+[('without '+NAME[d],m_[g_!=d].mean()) for d in DS]+[('four graphs, equal weight for each',m_.groupby(level=0).mean().mean())]+[('only '+NAME[d],m_[g_==d].mean()) for d in DS]: T.append(f'| {l_} | '+' | '.join(pc(z)+'%' for z in v)+' |')
+N['tabSens']='\n'.join(T); v=[m_[g_!=d].mean() for d in DS]; N['sn_lo']=pc(min(z.cert_None for z in v)); N['sn_hi']=pc(max(z.cert_None for z in v)); N['sns_lo']=pc(min(z.strict for z in v)); N['sns_hi']=pc(max(z.strict for z in v))
+bb=np.mean([boot(x,'cert_None') for _,x in gr],0); N['all_o_ci']=f'[{100*np.quantile(bb,.025):.0f}, {100*np.quantile(bb,.975):.0f}]'; bb=np.mean([boot(x,'cvx') for _,x in gr],0); N['all_c_ci']=f'[{100*np.quantile(bb,.025):.0f}, {100*np.quantile(bb,.975):.0f}]'
+# product against minimum: Wilcoxon signed-rank test in each of the 48 cells of Table S8c, with the correction of Holm
+from scipy.stats import wilcoxon
+p_=sorted((wilcoxon(x.dif).pvalue if (x.dif!=0).any() else 1.,x.dif.mean()) for _,x in q38.groupby(KY)); h_=np.maximum.accumulate([p*(len(p_)-i) for i,(p,_) in enumerate(p_)]); N['holm']=str(int((h_<.05).sum())); assert all(d>0 for (p,d),h in zip(p_,h_) if h<.05)
+# number of critical scales for all rival proofs with m links on a graph (Section 4.2)
+for d in DS:
+    for m in(2,3): N[f'crit_{d}_{m}']=f'{math.comb(int(gs.loc[d].levels)+m-1,m):,}'
+# E46: published queries for FB15k-237 with ComplEx in 1,000 dimensions (Table S8j)
+if glob.glob(R+'e46_*.jsonl'):
+    e46=rd('e46_*.jsonl'); j_=json.load(open(R+'e36_train_fb15k237_d1000.json')); N['lg_mrr']=f3(j_['test']['mrr']); N['lg_h10']=f3(j_['test']['hits10']); N['lg_ep']=str(j_['epochs']); PUB=dict(zip(tp,(.116,.080,.312,.212)))   # CQD-Beam: Table 2 of Arakelyan et al. (2023)
+    T=['| Degrees | Query | Dimensions | All scales [95%] | No certified answer | Convex [95%] | Pass seven t-norms | Leave under drawn t-norms | MRR, product | MRR, minimum | MRR of CQD-Beam |','|:--|:--|'+'--:|'*9]
+    for c_ in('platt','softmax'):
+        for t_ in tp:
+            for w_,y in((128,B2[(B2.model=='complex')&(B2.cal==c_)&(B2.tp==t_)]),(1000,e46[(e46.cal==c_)&(e46.tp==t_)])):
+                if not len(y) or not len(e46[(e46.cal==c_)&(e46.tp==t_)]): continue
+                assert len(y)==100 and y.a.notna().all(); m={k_:y[k_].map(np.mean) for k_ in('all_cert','all_strict','cvx_cert','named')}; a_,b_=(100*ci(m[k_]) for k_ in('all_cert','cvx_cert')); q=y[y.quality.notna()].quality
+                if w_==1000: k_=f'lg_{c_}_{t_}'; N[k_]=pc(m['all_cert'].mean()); N[k_+'_ci']=f'{a_[0]:.0f} to {a_[1]:.0f}'; N[k_+'_none']=pc((m['all_cert']==0).mean()); N[k_+'_cvx']=pc(m['cvx_cert'].mean()); N[k_+'_mrr']=f3(q.map(lambda v:v[0][0]).mean()); N[k_+'_strict']=pc(m['all_strict'].mean())
+                T.append(f"| {CN[c_]} | {t_} | {w_:,} | {pc(m['all_cert'].mean())}% [{a_[0]:.0f}, {a_[1]:.0f}] | {pc((m['all_cert']==0).mean())}% | {pc(m['cvx_cert'].mean())}% [{b_[0]:.0f}, {b_[1]:.0f}] | {pc(m['named'].mean())}% | {pc(y.drawn.map(lambda v:np.mean(np.array(v)<.95)).mean())}% | {f3(q.map(lambda v:v[0][0]).mean())} | {f3(q.map(lambda v:v[1][0]).mean())} | {f3(PUB[t_])} |")
+    N['tabLG']='\n'.join(T)
 if __name__=='__main__':
     for k,v in N.items(): print(k,'=',v if len(v)<60 else '\n'+v)

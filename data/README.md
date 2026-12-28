@@ -11,6 +11,6 @@ The raw graphs and ratings are public and are not redistributed here. Place them
 | any folder, given to `e42.py bench` | published test queries for FB15k-237 (Ren and Leskovec, NeurIPS 2020), copy at https://huggingface.co/datasets/zihao-wang/complex-query-answering-dataset, folder FB15k-237-betae: `test-qaa.json`, `kgindex.json`, `train_kg.tsv`; and `names.txt`, one line per name in the numbering of `data/lp/fb15k237.npz`: `e`, a tab and the entity, or `r`, a tab and the relation |
 | any folder, given to `prep_nell.py`, whose output goes to `lp_train.py` and `e43.py bench` | published copy of NELL995 (Ren and Leskovec, 2020) from the same place, folder NELL-betae: `kgindex.json`, `train_kg.tsv`, `valid_kg.tsv`, `test_kg.tsv`, `test-qaa.json`. Training: `python3 lp_train.py nell995 folder 128 12 0.05`, about 30 minutes on four cores |
 
-For the two further runs of ComplEx add a seed: `python3 lp_train.py fb15k237 - 128 12 0.05 1`, and 2; the links are then read from `data/lp/fb15k237.npz`.
+For the run with 1,000 dimensions: `python3 lp_train.py fb15k237 - 1000 16 0.05 0 d1000`; the links are read from `data/lp/fb15k237.npz`. For the two further runs of ComplEx add a seed: `python3 lp_train.py fb15k237 - 128 12 0.05 1`, and 2; the links are then read from `data/lp/fb15k237.npz`.
 
 The scripts for human ratings (Table S2a) also need ConceptNet 5.7, Numberbatch and the seven word rating sets named in the paper.
