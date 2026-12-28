@@ -31,7 +31,7 @@ The code was written and run with Claude (Anthropic), as declared in the paper.
 | answers with several undominated proofs, Tables 4 and S1l | e41.py | e41_* |
 | scores of two link predictors, Section 6.3, Tables 7 and S8a to S8d | lp_train.py (ComplEx), lp_train_transe.py (TransE), e38.py; e40.py for step 6 on 2i | e36_train_*, e38_*, e40_* |
 | shift and temperature of the logistic map (Fig. 3, Table S8e), other training seeds (Table S8f), published test queries for FB15k-237 (Tables S8g and S8h) | e42.py sweep, seeds, bench (with `transe` as last argument the second predictor); lp_train.py with a seed as last argument | e42_*, e36_train_*_s1, _s2 |
-| published test queries for NELL995 (Tables S8h and S8i) | prep_nell.py, lp_train.py, lp_train_transe.py, then e43.py bench; `e43.py check fb15k237 platt p2 3` compares its labels with those of e38.py | e36_train_nell995*, e43_* |
+| published test queries for NELL995 (Tables S8h and S8i) | prep_nell.py, lp_train.py, then e43.py bench; `e43.py check fb15k237 platt p2 3` compares its labels with those of e38.py | e36_train_nell995.json, e43_* |
 | 16 further samples for PPI5k, 2p (Supplement S1) | e44.py ppi5k 2p 100 201 216 | e44_ppi5k_2p.json |
 | checks of these labels | e36.py is an independent program that bounds every last link and drops no proof, e38_check.py compares both; t_predictor.py compares with an exhaustive search on small graphs | e36_*.jsonl |
 | certificate and score margin on all queries of the Junyi graph, Section 7 | e39.py | e39_junyi.json |
